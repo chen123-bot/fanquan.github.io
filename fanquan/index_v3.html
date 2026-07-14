@@ -1,0 +1,2970 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>不同账号主体如何塑造运动员形象 — 基于社交平台文本挖掘</title>
+
+<style>
+/* ═══════════════════════════════════════════
+   中国红 · 奢华数据叙事
+   Palette: 深红 / 暗金 / 墨黑 / 象牙白
+   ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap');
+
+:root {
+  /* ====== 暖金 · 亮调 · 大地 ====== */
+  /* 底 — 提亮奶油色，与视频亮区协调 */
+  --canvas: #9B3A3A;          /* 柔丹红 */          /* 御丹红 */
+  --canvas-elevated: #A84848;  /* 淡朱砂 */  /* 朱砂底 */
+  --canvas-card: #B35555;      /* 浅赤金 */      /* 赤金卡 */
+  --canvas-hero: #853030;      /* 暗绯 */      /* 暗绯 */
+  --canvas-dark: #2C2218;
+  --canvas-light: #FFFEFA;
+
+  /* 陶土红 — 唯一色彩电压 */
+  --primary: #E87858;
+  --primary-bright: #EF8A70;
+  --primary-active: #A83D28;
+  --primary-deep: #7A2D1C;
+  --primary-glow: rgba(196, 77, 52, 0.10);
+  --primary-glow-soft: rgba(196, 77, 52, 0.05);
+
+  /* 暖金梯队 */
+  --gold-primary: #E2C07D;
+  --gold-bright: #F0D090;
+  --gold-light: #D9C69A;
+  --gold-pale: #F5EFE0;
+  --gold-hairline: rgba(196, 149, 77, 0.12);
+  --gold-glow: rgba(196, 149, 77, 0.03);
+
+  /* 墨色 — 暖棕黑 */
+  --ink: #FFFEFA;              /* 象牙白字 */
+  --ink-strong: #1A1410;
+  --body: rgba(44, 34, 24, 0.78);
+  --body-on-light: #2C2218;
+  --muted: rgba(255, 254, 250, 0.70); /* 淡金字 */
+
+  /* 分割线 */
+  --hairline: rgba(0, 0, 0, 0.06);
+  --hairline-strong: rgba(0, 0, 0, 0.10);
+  --wired-hairline: rgba(251, 245, 232, 0.10);
+  --wired-hairline-strong: rgba(251, 245, 232, 0.15);
+
+  /* 语义 */
+  --info: #C4954D;
+  --success: #6B9B5E;
+  --warning: #D99A40;
+
+  /* 字体 */
+  --font-display: 'Noto Serif SC', 'Playfair Display', 'Times New Roman', 'Source Han Serif SC', serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+
+  /* 圆角 */
+  --radius-none: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 9999px;
+
+  /* 间距 */
+  --sp-xxs: 4px;
+  --sp-xs: 8px;
+  --sp-sm: 16px;
+  --sp-md: 24px;
+  --sp-lg: 32px;
+  --sp-xl: 48px;
+  --sp-xxl: 64px;
+  --sp-super: 96px;
+  --sp-hero: 128px;
+  /* WIRED editorial spacing */
+  --section-gap: 80px;
+  --container-max: 1280px;
+  --container-narrow: 780px;
+
+  /* 动效节奏 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 700ms;
+
+  /* 阴影层级 */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow: 0 0 80px rgba(196, 77, 52, 0.06);
+  --shadow-card-hover: none;
+
+  /* 玻璃态 */
+  --glass-bg: transparent;
+  --glass-border: rgba(196, 77, 52, 0.08);
+  --glass-blur: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--canvas);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+@keyframes fadeIn { to { opacity: 0.6; } }
+
+/* ═══ Nav ═══ */
+#main-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.4rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.5s var(--ease-out-expo);
+}
+#main-nav.scrolled {
+  background: rgba(155, 58, 58, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--wired-hairline);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--gold-primary);
+  letter-spacing: 0.06em;
+}
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  font-weight: 400;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold-primary);
+  transition: width 0.4s ease;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--gold-primary);
+  transition: all 0.4s var(--ease-out-expo);
+  transform-origin: center;
+}
+.nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.nav-hamburger.active span:nth-child(2) { opacity: 0; }
+.nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+/* ═══ Hero ═══ */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.1) translateY(5%);
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 20, 16, 0.55) 0%,
+    rgba(44, 34, 24, 0.42) 50%,
+    rgba(26, 20, 16, 0.48) 100%
+  );
+}
+
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, var(--primary-glow), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 20% 70%, rgba(196, 77, 52, 0.05), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(196, 77, 52, 0.06), transparent 50%);
+  z-index: 1;
+}
+
+.hero-particles {
+  position: absolute; inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle-dot {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hero-content {
+  position: relative; z-index: 10;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1.4rem;
+  border: 1px solid rgba(245, 239, 224, 0.25);
+  border-radius: 0px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  background: linear-gradient(
+    135deg,
+    #F5EFE0 0%,
+    #FBF8F0 25%,
+    #FFDF8C 42%,
+    #FFEAA0 50%,
+    #FFDF8C 58%,
+    #FBF8F0 75%,
+    #F5EFE0 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+.hero-badge.visible { animation: fadeDown 0.8s ease forwards, shine 3s ease-in-out 1.8s infinite; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    #EDE4CC 0%,
+    #F5EFE0 18%,
+    #FFDF8C 38%,
+    #FFEAA0 50%,
+    #FFDF8C 62%,
+    #F5EFE0 82%,
+    #EDE4CC 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+.hero-title.visible { animation: heroFadeIn 1s ease 0.2s forwards, shine 3s ease-in-out 1.5s infinite; }
+.hero-title .highlight {
+  background: linear-gradient(135deg, #EDE4CC, #F5EFE0, #FFEAA0, #F5EFE0, #EDE4CC);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  display: block;
+  margin-top: 0.3rem;
+  letter-spacing: 0;
+  background: linear-gradient(
+    135deg,
+    #EDE4CC 0%,
+    #F5EFE0 20%,
+    #FFDF8C 42%,
+    #FFEAA0 50%,
+    #FFDF8C 58%,
+    #F5EFE0 80%,
+    #EDE4CC 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 4s ease-in-out 2s infinite;
+}
+
+.hero-dek {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  color: #FFFFFF;
+  letter-spacing: 0.03em;
+  line-height: 2;
+  max-width: 780px;
+  margin: 0 auto 1.5rem;
+  opacity: 0;
+}
+.hero-dek.visible { animation: heroFadeIn 1s ease 0.4s forwards; }
+.hero-dek-long { max-width: 860px; }
+
+.hero-tags {
+  display: flex; gap: 0.8rem; flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+}
+.hero-tags.visible { animation: heroFadeIn 1s ease 0.6s forwards; }
+
+.hero-tag {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0px;
+  font-size: 0.75rem;
+  color: rgba(255, 254, 250, 0.90);
+  background: transparent;
+  transition: border-color 0.4s var(--ease-out-expo);
+}
+.hero-tag:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+.hero-tag strong {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.scroll-indicator {
+  position: absolute; bottom: 2rem;
+  left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  display: flex; flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(180deg, var(--gold-primary), transparent);
+  animation: scrollPulse 3s ease infinite;
+}
+.scroll-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: rgba(212, 168, 75, 0.4);
+  writing-mode: vertical-lr;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+@keyframes heroFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes fadeDown {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Shiny text sweep — adapted from React Bits ShinyText */
+@keyframes shine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ═══ Section common ═══ */
+.section {
+  position: relative;
+  background: linear-gradient(180deg, #9B3A3A 0%, #7A2828 25%, #B8860B 50%, #7A2828 75%, #9B3A3A 100%);
+}
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-number::after {
+  content: '';
+  flex: 1; max-width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-primary), transparent);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--ink); margin-bottom: 0.8rem;
+  line-height: 1.3;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.9;
+  margin-bottom: 3rem;
+  max-width: 800px;
+}
+
+.section-divider {
+  height: 1px;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 75, 0.15), rgba(139, 26, 26, 0.2), transparent);
+}
+
+/* ═══ Scroll reveal ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.02s; }
+.reveal-delay-2 { transition-delay: 0.05s; }
+.reveal-delay-3 { transition-delay: 0.08s; }
+.reveal-delay-4 { transition-delay: 0.1s; }
+
+/* ═══ Sticky Stats Band ═══ */
+.stats-band-wrap {
+  position: relative;
+  height: auto;
+  z-index: 5;
+}
+.stats-band {
+  position: relative; position: sticky; top: 0;
+  height: auto; padding: 3rem 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(155,58,58,0.6) 0%, rgba(122,40,40,0.6) 25%, rgba(184,134,11,0.6) 50%, rgba(122,40,40,0.6) 75%, rgba(155,58,58,0.6) 100%);
+  overflow: hidden;
+}
+.stats-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(196, 77, 52, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 30% 60%, rgba(212, 168, 75, 0.04), transparent 60%);
+  z-index: 1;
+}
+
+.stats-band-inner {
+  position: relative; z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.stats-band-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  color: var(--gold-primary);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.stats-band-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  color: var(--ink); margin-bottom: 3rem;
+  line-height: 1.4;
+}
+
+.stats-row {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 0;
+  border-radius: var(--radius-md); overflow: hidden;
+}
+
+.stat-item {
+  padding: 2.5rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,168,75,0.12);
+  border-radius: 0;
+  flex: 1; min-width: 160px; max-width: 220px;
+  text-align: center;
+  transition: background 0.4s ease;
+  position: relative;
+}
+.stat-item:hover {
+  background: rgba(139, 26, 26, 0.3);
+}
+
+.stat-item::after {
+  content: '';
+  position: absolute; bottom: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.stat-item:hover::after { opacity: 0.5; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 600;
+  color: var(--gold-primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+  color: rgba(255, 254, 250, 0.90);
+  letter-spacing: 0.05em;
+}
+
+.stat-suffix {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  -webkit-text-fill-color: var(--gold-primary);
+}
+
+/* ═══ Charts ═══ */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.chart-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+  border: 1px solid rgba(212, 168, 75, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.chart-card:hover {
+  border-color: rgba(212, 168, 75, 0.2);
+  box-shadow: 0 8px 40px rgba(139, 26, 26, 0.1);
+  transform: translateY(-2px);
+}
+.chart-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-primary), var(--primary-bright), var(--gold-primary));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink); margin-bottom: 0.2rem;
+}
+.chart-sub {
+  font-size: 0.7rem;
+  color: rgba(251, 245, 232, 0.45);
+  margin-bottom: 1.2rem;
+}
+
+.chart-card svg { width: 100%; height: auto; display: block; }
+
+.donut-center { position: absolute; text-align: center; pointer-events: none; }
+.donut-center .total-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+.donut-center .total-label {
+  font-size: 0.6rem;
+  color: rgba(251, 245, 232, 0.45);
+}
+
+.donut-legend {
+  display: flex; justify-content: center; gap: 1.2rem;
+  margin-top: 1rem;
+  font-size: 0.7rem;
+  color: rgba(255, 254, 250, 0.90);
+}
+.donut-legend span { display: flex; align-items: center; gap: 0.3rem; }
+.dl-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.bar-legend {
+  display: flex; flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+.bar-legend-item {
+  display: flex; align-items: center;
+  gap: 0.5rem; font-size: 0.7rem;
+  color: rgba(255, 254, 250, 0.90);
+}
+.bar-legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.bar-legend-item strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ═══ Profile cards ═══ */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+  border: 1px solid rgba(212, 168, 75, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px var(--primary-glow);
+}
+
+.profile-card .card-accent {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.profile-card .card-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(251, 245, 232, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.profile-card .card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.profile-card .card-stat {
+  font-size: 0.85rem;
+  color: rgba(255, 254, 250, 0.90);
+  margin-bottom: 0.3rem;
+}
+.profile-card .card-stat strong {
+  font-size: 1.4rem;
+  color: var(--gold-primary);
+}
+
+.sentiment-row {
+  display: flex; gap: 0.6rem;
+  margin-top: 0.8rem;
+  font-size: 0.65rem;
+}
+
+.transition-text {
+  text-align: center;
+  font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 2;
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+}
+
+/* ═══ Athlete section ═══ */
+.athlete-section { margin-bottom: 4rem; }
+
+.athlete-head {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 168, 75, 0.08);
+}
+.athlete-head .athlete-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  border: 2px solid var(--gold-primary);
+  flex-shrink: 0;
+}
+.athlete-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.6rem;
+  margin-left: 0.5rem;
+}
+.athlete-head .badge.suyan {
+  background: rgba(212, 168, 75, 0.15);
+  color: var(--gold-primary);
+}
+
+.donut-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.donut-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.015), rgba(255,255,255,0.005));
+  border: 1px solid rgba(212, 168, 75, 0.06);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+.donut-card:hover {
+  border-color: rgba(212, 168, 75, 0.15);
+  box-shadow: 0 8px 32px rgba(139, 26, 26, 0.08);
+}
+.donut-card h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 0.2rem;
+}
+.donut-card .dc-sub {
+  font-size: 0.65rem;
+  color: rgba(251, 245, 232, 0.45);
+  margin-bottom: 1rem;
+}
+.donut-card .mini-donut-wrap {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+}
+.donut-card .mdc-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mdc-label {
+  font-size: 0.55rem;
+  color: rgba(251, 245, 232, 0.45);
+}
+.donut-card .mini-legend {
+  display: flex; justify-content: center;
+  gap: 0.6rem; margin-top: 0.8rem;
+  font-size: 0.6rem;
+  color: rgba(251, 245, 232, 0.45);
+  flex-wrap: wrap;
+}
+.donut-card .mini-legend span { display: flex; align-items: center; gap: 0.25rem; }
+
+.donut-card-top-border {
+  height: 3px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* ═══ Word cloud ═══ */
+.cloud-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cloud-card {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(212, 168, 75, 0.06);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  transition: all 0.3s ease;
+}
+.cloud-card:hover {
+  border-color: rgba(212, 168, 75, 0.15);
+}
+
+.cloud-card h5 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.cloud-tags {
+  display: flex; flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cloud-sphere {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: grab;
+}
+.cloud-sphere:active {
+  cursor: grabbing;
+}
+.cloud-sphere canvas {
+  border-radius: 50%;
+}
+.cloud-sphere-xl {
+  min-height: 350px;
+}
+.combined-cloud-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0.1rem 0;
+}
+.sphere-legend {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  font-size: 0.68rem;
+  color: rgba(251, 245, 232, 0.7);
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+
+
+
+.cloud-tag {
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.65rem;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+.cloud-tag:hover {
+  transform: scale(1.05);
+}
+.cloud-tag.high {
+  background: rgba(212, 168, 75, 0.12);
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+.cloud-tag.mid {
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.6);
+}
+.cloud-tag.low {
+  background: transparent;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ═══ Topic bars ═══ */
+.topic-card {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(212, 168, 75, 0.06);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.topic-card:hover {
+  border-color: rgba(212, 168, 75, 0.15);
+}
+.topic-card h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 1rem;
+}
+.topic-row { display: flex; flex-direction: column; gap: 0.8rem; }
+.topic-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.7rem;
+}
+.topic-label {
+  width: 90px; flex-shrink: 0;
+  color: rgba(255, 254, 250, 0.90);
+  text-align: right;
+}
+.topic-track {
+  flex: 1; height: 6px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.topic-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, var(--gold-primary), var(--primary-bright));
+}
+.topic-val {
+  width: 45px; flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--gold-primary);
+  font-size: 0.75rem;
+}
+
+/* ═══ Cross athlete ═══ */
+.col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+/* ═══ Spotlight section ═══ */
+.spotlight-box {
+  background: linear-gradient(135deg, rgba(196, 77, 52, 0.05), rgba(139, 26, 26, 0.05));
+  border: 1px solid rgba(212, 168, 75, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--gold-primary), var(--primary-bright));
+}
+.spotlight-box h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.8rem;
+}
+.spotlight-box p {
+  font-size: 0.82rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.9;
+}
+
+/* ═══ Timeline ═══ */
+.timeline-box {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(212, 168, 75, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.5rem;
+  margin: 1.5rem 0 2.5rem;
+  position: relative;
+}
+.timeline-box::before {
+  content: '';
+  position: absolute; left: 2.5rem; top: 3rem; bottom: 3rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold-primary), rgba(212, 168, 75, 0.1));
+}
+.timeline-box h4 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold-primary);
+  margin-bottom: 1.5rem;
+}
+.timeline-item {
+  display: flex; gap: 1.5rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -0.35rem; top: 0.5rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  border: 2px solid var(--canvas);
+}
+.timeline-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold-primary);
+  min-width: 70px;
+  flex-shrink: 0;
+}
+.timeline-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.7;
+}
+
+/* ═══ Insight box ═══ */
+.insight-box {
+  background: linear-gradient(135deg, rgba(196, 77, 52, 0.06), rgba(196, 149, 77, 0.04));
+  border-left: 2px solid var(--gold-primary);
+  padding: 1.2rem 1.5rem;
+  margin-top: 0.3rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  position: relative;
+}
+.insight-box p {
+  font-size: 0.82rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.9;
+}
+
+/* ═══ Narrative / Value cards ═══ */
+.narrative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.narrative-card {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(212, 168, 75, 0.06);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.narrative-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(139, 26, 26, 0.1);
+  border-color: rgba(212, 168, 75, 0.15);
+}
+.narrative-card h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.narrative-card p {
+  font-size: 0.8rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.85;
+}
+
+/* ═══ Conclusion ═══ */
+#conclusion {
+  text-align: center;
+  padding-bottom: 6rem;
+}
+/* ═══ 结论强调 ═══ */
+.conclusion-em {
+  color: #FFD700;
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 40px rgba(255, 215, 0, 0.3), 0 0 80px rgba(255, 215, 0, 0.15);
+  line-height: 2.2;
+}
+
+.conclusion-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.conclusion-text {
+  font-size: 0.9rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 2;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto 3rem;
+}
+.value-card {
+  background: var(--canvas-card);
+  border: 1px solid var(--wired-hairline);
+  border-radius: 0px;
+  padding: 1.5rem;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+.value-card:hover {
+  border-color: var(--gold-primary);
+}
+.value-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+}
+.value-card p {
+  font-size: 0.75rem;
+  color: rgba(255, 254, 250, 0.90);
+  line-height: 1.7;
+}
+
+/* ═══ Hover-expand gallery ═══ */
+.gallery-wrap {
+  position: relative;
+  z-index: 3;
+  margin-top: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.gallery-section {
+  min-height: 60vh;
+  background: var(--canvas-elevated);
+  padding: 2rem 2rem 4rem;
+  position: relative;
+}
+
+.gallery-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.gallery-sub {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 254, 250, 0.90);
+  margin-bottom: 2rem;
+}
+
+.expand-row {
+  display: flex;
+  gap: 6px;
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 400px;
+}
+
+.expand-item {
+  flex: 1;
+  border-radius: 0px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.6s var(--ease-out-expo);
+  position: relative;
+  background: var(--canvas);
+  border: 1px solid var(--wired-hairline);
+}
+.expand-item:hover {
+  flex: 4;
+  border-color: var(--gold-primary);
+}
+
+.expand-item-inner {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  background: linear-gradient(145deg, rgba(139,26,26,0.05), transparent);
+}
+
+.expand-item-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.3;
+  transition: all 0.4s ease;
+}
+.expand-item:hover .expand-item-icon { opacity: 1; transform: scale(1.2); }
+
+.expand-item-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  transform: translateY(10px);
+  transition: all 0.5s ease 0.1s;
+}
+.expand-item:hover .expand-item-title { opacity: 1; transform: translateY(0); }
+
+.expand-item-desc {
+  font-size: 0.7rem;
+  color: rgba(255, 254, 250, 0.90);
+  max-width: 240px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease 0.2s;
+  line-height: 1.6;
+}
+.expand-item:hover .expand-item-desc { opacity: 1; transform: translateY(0); }
+
+.expand-item-stats {
+  display: flex; gap: 1rem;
+  margin-top: 0.8rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease 0.3s;
+}
+.expand-item:hover .expand-item-stats { opacity: 1; transform: translateY(0); }
+.expand-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  line-height: 1;
+}
+.expand-stat-label {
+  font-size: 0.55rem;
+  color: rgba(251, 245, 232, 0.45);
+}
+
+/* ═══ Footer ═══ */
+.footnote {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--wired-hairline);
+  font-size: 0.7rem;
+  color: rgba(251, 245, 232, 0.45);
+  line-height: 1.8;
+}
+.footnote p { margin-bottom: 0.3rem; }
+
+/* ═══ Background ornament ═══ */
+.bg-ornament {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-ornament-line {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(139, 26, 26, 0.05), transparent);
+}
+.bg-ornament-dot {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--gold-primary);
+  opacity: 0.05;
+  border-radius: 50%;
+}
+
+/* ═══ Scroll progress ═══ */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 200;
+  background: linear-gradient(90deg,
+    var(--primary-active), var(--gold-primary), var(--primary-bright));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* ═══ 关键词条形图 ═══ */
+
+.kw-bar-list {
+
+  display: flex; flex-direction: column; gap: 0.45rem;
+
+  padding: 0.3rem 0;
+
+}
+
+.kw-bar-item {
+
+  display: flex; align-items: center; gap: 0.5rem;
+
+  font-size: 0.68rem;
+
+}
+
+.kw-bar-word {
+
+  min-width: 54px; text-align: right;
+
+  color: rgba(255,254,250,0.85);
+
+  font-weight: 500;
+
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+
+}
+
+.kw-bar-track {
+
+  flex: 1; height: 8px;
+
+  background: rgba(255,255,255,0.06);
+
+  border-radius: 4px; overflow: hidden;
+
+}
+
+.kw-bar-fill {
+
+  height: 100%; border-radius: 4px;
+
+  background: linear-gradient(90deg, #C41E1E, #D4A84B);
+
+  transition: width 0.8s ease;
+
+}
+
+.kw-bar-val {
+
+  min-width: 28px; text-align: right;
+
+  font-size: 0.6rem; color: rgba(255,254,250,0.4);
+
+}
+
+
+
+/* ═══ Responsive ═══ */
+@media (max-width: 768px) {
+  .charts-grid, .col-grid, .donut-row, .cloud-row,
+  .narrative-grid, .value-grid, .stats-row,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-inner { padding: 3rem 1.2rem; border-bottom: none; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .stats-row {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 2rem;
+}
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .stats-row {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 2rem;
+}
+}
+
+/* ═══════════════════════════════════════════
+   新增：版块背景装饰 + 交互动画升级
+   不改变原有背景色，仅叠加装饰层
+   ═══════════════════════════════════════════ */
+
+/* 滚动揭示动画 */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 版块背景装饰层（不覆盖原有背景色） */
+.section-bg-deco {
+  position: relative;
+}
+.section-bg-deco::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+.section-bg-deco > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 各版块对应背景图 */
+#overview.section-bg-deco::before {
+  background-image: url('https://p11-doubao-search-sign.byteimg.com/labis/image/331cba37dccdf4aa9ed1be4e729887cb~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1799564415&x-signature=aXSrbf%2Bc1aZa3%2B%2FJ1mXH7YFRYUI%3D');
+}
+#per-athlete.section-bg-deco::before {
+  background-image: url('https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1949514569417097236~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1799564420&x-signature=DYUKcZrFgOnPGkepbIjZ4szDHhA%3D');
+}
+#cross-athlete.section-bg-deco::before {
+  background-image: url('https://p26-doubao-search-sign.byteimg.com/labis/image/3e543506e6bec02b1307ee33e5a1d236~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1799564415&x-signature=IqeXFELNHF33SYZbzbDC0yzv6Yo%3D');
+}
+#conclusion.section-bg-deco::before {
+  background-image: url('https://p11-doubao-search-sign.byteimg.com/isp-i18n-media/img/7652c1f154682930cc60566a5e1c4c6b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1799564415&x-signature=BwDD0Aw6iu5RsT6JP4LiA2V5pcc%3D');
+}
+
+  position: absolute;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+  opacity: 0.50;
+  pointer-events: none;
+  z-index: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+/* 照片特有位置 */
+/* 照片浮动 — 不同节奏 */
+.photo-float-1 { animation: floatSlow 11s ease-in-out infinite; }
+.photo-float-2 { animation: floatSlow2 13s ease-in-out infinite; animation-delay: 2s; }
+.photo-float-3 { animation: floatSlow 9s ease-in-out infinite; animation-delay: 4s; }
+.photo-float-4 { animation: floatSlow 15s ease-in-out infinite; animation-delay: 1s; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes floatSlow2 {
+  0%, 100% { transform: translateY(0px) translateX(0); }
+  50% { transform: translateY(-8px) translateX(5px); }
+}
+.float-anim {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+.float-anim-2 {
+  animation: floatSlow2 9s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* 栏架、跑道线条装饰 */
+.track-lines {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 30px,
+    rgba(255,255,255,0.07) 30px,
+    rgba(255,255,255,0.07) 31px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 乒乓球元素装饰 */
+.ball-dots {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.ball-dots span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+
+/* 数据节点装饰 */
+.data-nodes {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.12;
+}
+.data-nodes span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.data-nodes span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 30px;
+  height: 1px;
+  background: rgba(255,255,255,0.5);
+}
+
+/* 卡片悬停增强 */
+.profile-card, .donut-card, .insight-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.profile-card:hover, .donut-card:hover, .insight-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15) !important;
+}
+
+/* 数字计数字体 */
+.counter-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 进度条动画增强 */
+.bar-fill-anim {
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE_LOADED = typeof THREE !== 'undefined'; if (!window.THREE_LOADED) { document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>'); }</script>
+
+</head>
+<body>
+
+<!-- ═══ Scroll Progress Bar ═══ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══ Background Ornament ═══ -->
+<div class="bg-ornament" id="bgOrnament"></div>
+
+<!-- ═══ Nav ═══ -->
+<nav id="main-nav">
+  <div class="nav-brand">运 动 叙 事</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" data-section>首页</a></li>
+    <li><a href="#overview" data-section>总览</a></li>
+    <li><a href="#per-athlete" data-section>运动员</a></li>
+    <li><a href="#cross-athlete" data-section>对照</a></li>
+    <li><a href="#spotlight" data-section>热点</a></li>
+    <li><a href="#gallery" data-section>洞察</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ Hero ═══ -->
+<section id="hero">
+  <video class="hero-video" autoplay muted loop playsinline src="assets/hero-bg.mp4"></video>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge visible" id="heroBadge">数 据 新 闻 · 文 本 挖 掘</div>
+    <h1 class="hero-title visible" id="heroTitle">谁在定义运动员？<br><span class="hero-subtitle">——不同社交账号下的运动员形象塑造差异分析</span></h1>
+            <p class="hero-dek hero-dek-long visible" id="heroDek">
+      2026年6月27日，山东日照全国田径冠军赛暨亚运会田径选拔赛赛后采访中，吴艳妮公开提及自己在6月26日预赛阶段因赛程较早、来不及化妆，以素颜状态参赛的赛场经历。该事件迅速在社交平台引发广泛讨论，不同传播主体呈现出高度分化的叙事偏向：官方体育账号聚焦运动员的赛场表现与竞技拼搏价值，娱乐自媒体着重放大外貌、形象类娱乐话题，普通粉丝群体则围绕运动员公众形象的讨论边界产生观点分歧，整体舆论场呈现明显的运动员形象割裂现象。
+      <br/>体育承载家国荣誉与大众公共情感，运动员既是突破自我的竞技主体，也是面向社会的公共榜样。当前大众仅能通过主观感受感知体育舆论撕裂，却缺少量化数据佐证不同传播主体的叙事偏差。
+      <br/>基于此，本次研究采集微博、小红书、抖音三大社交平台清洗后有效文本13875条，以官方体育账号、娱乐自媒体、普通粉丝用户为三类核心观测主体，依托文本挖掘技术，量化剖析体育舆论形象分化的内在成因。多元视角本是网络传播的优势，但过度娱乐化偏移与情绪化对立，会不断消解竞技体育的核心价值。下文将依托分层可视化数据，系统拆解三类账号的差异化话语逻辑，探寻流量传播与体育精神传播双向平衡的媒介优化路径。
+    </p>
+</div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">向下滚动</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ Sticky Stats Band ═══ -->
+<div class="stats-band-wrap" style="position:relative;">
+  <div class="stats-band">
+
+
+    <div class="stats-band-inner reveal">
+      <div class="stats-band-label">研 究 规 模</div>
+      <div class="stats-band-title">上万条文本 · 三大传播主体 · 三位运动员</div>
+      <div class="stats-row" id="statsRow"></div>
+    </div>
+  </div>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 01 · 开篇总览 ═══ -->
+
+<div class="overview-intro" style="max-width:860px;margin:1.5rem auto 2rem;padding:0 2rem;font-size:0.88rem;line-height:2.2;color:rgba(251,245,232,0.75);text-align:justify;">
+  <p style="margin-bottom:1.2rem;">本次研究依托微博、小红书、抖音三大社交平台完成文本采集，经批量爬虫抓取、人工去重与无效灌水内容过滤后，留存有效分析文本共计13875条。研究核心以三类传播发布主体作为分层观测维度：官方体育媒体/协会账号、娱乐自媒体、普通粉丝用户，同时选取吴艳妮、孙颖莎、王楚钦三位舆论环境差异显著的运动员作为分析样本，覆盖田径、乒乓球两大大众关注度较高的竞技项目。</p>
+  <p style="margin-bottom:1.2rem;">研究设置两层文本拆分逻辑：其一为全局情感分层，借助文本情感挖掘算法，将全部13875条文本划分为正向、中性、负向三大情感子集，整体衡量舆论场情绪分化程度；其二为个案细分维度，单独提取1047条吴艳妮素颜参赛热点相关文本，作为媒介叙事偏移的典型微观案例，在后文专项板块展开深度剖析。</p>
+  <p style="margin-bottom:1.2rem;">以传播主体为核心的分层取样设计，能够剥离平台媒介属性干扰，精准聚焦不同内容生产者的话语生产逻辑，规避单一渠道带来的结论片面性，客观还原当下体育舆论场多元割裂的话语结构。</p>
+  <p>全民观赛时代下，不同传播主体掌握着差异化的叙事话语权，其内容生产倾向持续重塑大众对竞技体育、运动员群体的认知，具备量化剖析的现实价值。</p>
+</div>
+<section class="section section-bg-deco" id="overview">
+
+
+
+
+
+  <!-- 数据节点装饰 -->
+  <div class="data-nodes" style="top:20%; right:15%; width:100px; height:80px;">
+    <span style="top:0; left:0;"></span>
+    <span style="top:20px; left:40px;"></span>
+    <span style="top:50px; left:20px;"></span>
+    <span style="top:30px; left:70px;"></span>
+  </div>
+  <div class="section-inner reveal">
+<h2 class="section-heading">研究样本总览</h2>
+    <div class="section-sub" id="overviewSub"></div>
+
+    <div class="charts-grid" style="grid-template-columns:1fr 1.4fr 1fr;">
+      <div class="chart-card reveal reveal-delay-1">
+        <div class="chart-title">三类账号样本分布</div>
+        <div class="chart-sub">各主体文本数量占比对比</div>
+        <svg viewBox="0 0 400 260" id="barChartSvg"></svg>
+        <div class="bar-legend" id="barLegend"></div>
+      </div>
+      <div class="insight-box" style="margin:0 1rem;max-width:680px;display:flex;flex-direction:column;justify-content:center;">
+        <p style="margin-bottom:0.8rem;">从整体样本结构来看，三类传播主体的内容供给体量差异显著：官方体育账号内容占比最高，构成体育舆论场最稳定、最主流的内容基底，体现官方媒体长期坚守竞技叙事、正向引导体育舆论的传播职能。相比之下，自媒体与普通用户文本体量虽少，但依托平台算法扩散机制，极易形成热点放大效应，成为舆论争议与话题偏移的主要来源。</p>
+        <p style="margin-bottom:0.8rem;">全网情感整体呈现"正向为主、争议为辅"的基本格局，说明公众对国内运动员整体保持认可、支持与尊重的公共情感底色。但宏观正向数据之下，隐藏着不同账号主体截然不同的叙事倾向与情感逻辑，看似统一的全网舆论，实则内部存在明显的话语分裂与价值错位。</p>
+        <p>因此，需要进一步分层拆解三类账号的独立话语特征，看清舆论分化的真实来源。</p>
+      </div>
+      <div class="chart-card reveal reveal-delay-2">
+        <div class="chart-title">全网整体情感大盘</div>
+        <div class="chart-sub">不区分账号，全部文本情感倾向占比</div>
+        <div class="donut-wrapper" style="position:relative;display:flex;justify-content:center;align-items:center;">
+          <svg viewBox="0 0 200 200" width="180" height="180" id="donutSvg"></svg>
+          <div class="donut-center">
+            <div class="total-num" id="donutTotalLabel">--</div>
+            <div class="total-label">条文本</div>
+          </div>
+        </div>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </div>
+
+    <div class="profile-grid" id="profileGrid"></div>
+
+    <div class="insight-box" style="margin:2rem auto 1rem;max-width:680px;">
+      <p>官方体育账号正向情感占比最高，话语体系高度统一，始终围绕赛场成绩、竞技突破、训练付出、国家荣誉展开，承担着塑造正向体育形象、传递主流体育精神的公共传播职责。</p>
+      <p>与之相对，娱乐自媒体正向情感占比显著偏低，内容生产更偏向热点猎奇、人设讨论、场外争议制造，习惯性剥离竞技背景、放大私人话题，形成以流量优先的传播逻辑。</p>
+      <p>而普通粉丝用户情感态度介于两者之间，既有对运动员竞技表现的朴素认可，也容易受平台话题氛围影响，产生情绪化站队、片面化评价等表达行为。</p>
+      <p>这三类主体本应形成互补共生的传播格局，共同构建立体、完整的运动员公众形象。但结合现实不难发现：当下它们各成体系、互不兼容的话语逻辑，最终造成体育舆论场常态化割裂。</p>
+    </div>
+
+    <p class="transition-text" id="transition1"></p>
+  </div>
+</section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 02 · 单运动员纵向分层 ═══ -->
+<section class="section section-bg-deco" id="per-athlete">
+
+  <!-- 跑道线条装饰 -->
+  <div class="track-lines" style="top: 15%;"></div>
+  
+  <!-- 乒乓球装饰点 -->
+  <div class="ball-dots" style="top: 50%; left: 10%; width: 60px; height: 40px;">
+    <span style="top: 0; left: 20px;"></span>
+    <span style="top: 15px; left: 0;"></span>
+    <span style="top: 30px; left: 40px;"></span>
+    <span style="top: 10px; left: 50px;"></span>
+  </div>
+  <div class="section-inner reveal">
+<h2 class="section-heading">单运动员三类账号叙事对比</h2>
+
+    <div class="section-sub">分别对吴艳妮、孙颖莎、王楚钦单独做三类账号对照分析。</div>
+
+
+    <div id="athleteWyn"></div>
+    <div id="athleteSys"></div>
+    <div id="athleteWcq"></div>
+  </div>
+      <!-- 吴燕妮标题区背景照片 -->
+      <img src="assets/吴燕妮1.png"
+           style="position:absolute; left:-2rem; top:260px; width:320px; height:420px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="吴燕妮">
+      <!-- 吴燕妮素颜参赛版块右侧照片 -->
+      <img src="assets/吴燕妮2.png"
+           style="position:absolute; right:-2rem; top:650px; width:260px; height:350px; opacity:0.30; object-fit:cover; border-radius:12px 0 0 12px; z-index:0; pointer-events:none;" alt="吴燕妮">
+      <!-- 吴燕妮素颜参赛版块左下照片 -->
+      <img src="assets/吴燕妮3.png"
+           style="position:absolute; left:-2rem; top:1050px; width:240px; height:320px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="吴燕妮">
+
+      <!-- 孙颖莎标题区左侧照片 -->
+      <img src="assets/孙颖莎1.png"
+           style="position:absolute; left:-2rem; top:3800px; width:320px; height:420px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="孙颖莎">
+      <!-- 孙颖莎右侧照片 -->
+      <img src="assets/孙颖莎2.png"
+           style="position:absolute; right:-2rem; top:4200px; width:260px; height:350px; opacity:0.30; object-fit:cover; border-radius:12px 0 0 12px; z-index:0; pointer-events:none;" alt="孙颖莎">
+      <!-- 孙颖莎左下照片 -->
+      <img src="assets/孙颖莎3.jpg"
+           style="position:absolute; left:-2rem; top:4600px; width:240px; height:320px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="孙颖莎">
+
+      <!-- 王楚钦标题区左侧照片 -->
+      <img src="assets/王楚钦1.png"
+           style="position:absolute; left:-2rem; top:5200px; width:320px; height:420px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="王楚钦">
+      <!-- 王楚钦右侧照片 -->
+      <img src="assets/王楚钦2.png"
+           style="position:absolute; right:-2rem; top:5600px; width:260px; height:350px; opacity:0.30; object-fit:cover; border-radius:12px 0 0 12px; z-index:0; pointer-events:none;" alt="王楚钦">
+      <!-- 王楚钦左下照片 -->
+      <img src="assets/王楚钦3.png"
+           style="position:absolute; left:-2rem; top:6000px; width:240px; height:320px; opacity:0.30; object-fit:cover; border-radius:0 12px 12px 0; z-index:0; pointer-events:none;" alt="王楚钦">
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 03 · 横向跨运动员对照 ═══ -->
+<section class="section section-bg-deco" id="cross-athlete">
+
+  <!-- 合照背景铺满 -->
+  <img src="assets/合照1.png"
+       style="position:absolute; top:0; left:0; width:100%; height:50%; object-fit:cover; opacity:0.20; z-index:0; pointer-events:none;" alt="合照">
+
+  <!-- 网络节点装饰 -->
+  <div class="data-nodes" style="top:30%; right:10%; width:120px; height:100px;">
+    <span style="top:0; left:50px;"></span>
+    <span style="top:25px; left:10px;"></span>
+    <span style="top:25px; left:90px;"></span>
+    <span style="top:60px; left:30px;"></span>
+    <span style="top:60px; left:70px;"></span>
+    <span style="top:85px; left:50px;"></span>
+  </div>
+  <div class="data-nodes" style="bottom:25%; left:8%; width:100px; height:80px;">
+    <span style="top:0; left:30px;"></span>
+    <span style="top:20px; left:0;"></span>
+    <span style="top:20px; left:60px;"></span>
+    <span style="top:50px; left:30px;"></span>
+  </div>
+  <div class="section-inner reveal">
+<h2 class="section-heading">同一账号类型下的三位运动员话语差异</h2>
+    <div class="section-sub">固定账号类型，横向对比三位运动员在该类账号中的文本差异，揭示叙事分化的运动员个体因素。</div>
+
+    <div id="crossOfficial"></div>
+    <div id="crossEntertainment"></div>
+    <div id="crossFanNeg"></div>
+
+    <div class="insight-box">
+      <p>结合娱乐自媒体话题占比、粉丝负面情绪两组横向对比图表可以清晰看出：官方体育媒体对三位运动员的宣传逻辑、话题分配高度统一，叙事重心稳定围绕赛场成绩，话题占比、正向情感的浮动幅度极小，不会受舆论热度、争议事件影响；反观娱乐自媒体与普通粉丝群体的话语数据浮动差距巨大，叙事走向完全依附运动员自带的娱乐话题、圈层矛盾与网络争议。</p><p>娱乐自媒体的数据分化尤为突出：孙颖莎竞技类话题占比50%，叙事以赛场内容为主；吴艳妮外貌人设娱乐话题高达51.8%，大幅挤压竞技叙事空间；王楚钦饭圈争议内容占比47%，舆论重心偏向圈内对立矛盾。同一账号类型下，三者话题结构差异悬殊，充分体现自媒体主动筛选、放大流量话题的生产逻辑。</p><p>粉丝群体情绪数据同样印证分化规律：三人负面情绪占比梯度分明，舆论争议越高的运动员，粉丝圈层负面表达越多。这意味着体育舆论撕裂的核心根源并非官方媒体引导偏差，而是市场化自媒体流量筛选机制、粉丝圈层情绪化表达共同形成的结构性传播问题。</p><p>由此可见，运动员的公众舆论形象、争议多少、讨论偏向，不完全由赛场竞技成绩决定，更多取决于不同媒介主体如何筛选、裁剪、放大运动员的碎片化个人标签，媒介建构力量深刻左右大众对运动员的整体认知。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ Conclusion ═══ -->
+<section class="section section-bg-deco" id="conclusion">
+
+  <!-- 跑道线条 -->
+  <div class="track-lines" style="bottom: 80px;"></div>
+  <div class="section-inner reveal">
+    <div class="conclusion-title">核心结论与价值</div>
+    <div class="conclusion-body">
+      <p>本次基于13875条社交平台文本的量化研究证实，当前国内体育舆论场存在明显的叙事分化与价值错位：官方媒体坚守竞技本位、传递体育精神，市场化自媒体偏向流量娱乐化叙事，普通用户易受网络氛围影响产生情绪化表达，三者话语逻辑割裂，造成运动员公众形象的媒介碎片化。</p>
+      <p class="conclusion-em">但值得肯定的是，我国网络与体育舆论治理已取得扎实成效。依托“清朗”系列专项行动，相关部门持续整治体育饭圈对立、恶意炒作、过度娱乐化等乱象；各大平台不断优化算法推荐、压降争议热度、扶持正向体育内容；体育官方宣传持续深耕正能量叙事，逐步构建出清朗有序的体育网络生态，彰显了我国网络治理的规范性与先进性。</p>
+      <p>在现有良好治理基础上，各方仍需协同发力、持续优化。官方宣传将兼顾专业深度与人文温度，打造立体共情的体育叙事；平台持续完善内容治理机制，引导体育话题回归理性、聚焦竞技；自媒体坚守内容创作底线，杜绝消费运动员、制造舆论矛盾博取流量；大众受众树立以赛场成绩与竞技精神为核心的认知，摒弃饭圈对立与片面评判。</p>
+      <p>体育传播不仅是赛事信息的传递，更是国民奋斗精神、青年榜样力量与体育文化自信的传播。让舆论回归赛场、让热度回归拼搏，既是净化网络生态的必然要求，也是新时代我国体育文化正向传播的核心使命。</p>
+    </div></div>
+
+  </div>
+</section>
+
+<!-- 数据来源与研究方法 -->
+<section class="section section-bg-deco" id="data-source" style="padding-bottom:4rem;">
+  <div class="section-inner reveal">
+    <h2 class="section-heading">数据来源与研究方法</h2>
+    <div class="section-sub">数据采集、清洗与分析方法说明</div>
+    
+    <div class="ds-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:2rem;">
+      <div class="ds-card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(212,168,75,0.06);border-radius:var(--radius-md);padding:1.5rem;">
+        <h4 style="font-size:0.85rem;font-weight:600;color:var(--gold-bright);margin-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.5rem;">数据采集</h4>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">采集平台：微博、小红书、抖音三大主流社交平台</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">采集时间：2026年5月27日 — 2026年6月2日</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">采集方式：通过各平台公开API与合规爬虫工具，以运动员姓名为关键词抓取相关公开文本数据</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;">覆盖范围：吴艳妮、孙颖莎、王楚钦三位运动员在采集周期内的全部公开讨论文本</p>
+      </div>
+      <div class="ds-card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(212,168,75,0.06);border-radius:var(--radius-md);padding:1.5rem;">
+        <h4 style="font-size:0.85rem;font-weight:600;color:var(--gold-bright);margin-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.5rem;">数据清洗</h4>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">人工去重：去除同一平台重复发布、跨平台搬运的重复文本</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">无效过滤：过滤表情符号灌水、无意义短句、广告营销类内容</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">口径统一：仅保留与运动员直接相关的叙事文本，排除无关泛化讨论</p>
+        <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;">最终有效样本：13,875条</p>
+      </div>
+    </div>
+
+    <div class="ds-card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(212,168,75,0.06);border-radius:var(--radius-md);padding:1.5rem;max-width:100%;margin-bottom:1.5rem;">
+      <h4 style="font-size:0.85rem;font-weight:600;color:var(--gold-bright);margin-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.5rem;">分析框架</h4>
+      <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">文本分类维度：以发布账号主体性质划分为三类——官方体育媒体/协会账号、娱乐自媒体账号、普通粉丝用户账号，分别量化统计各主体的文本数量、话题分布与情感倾向。</p>
+      <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">词频分析：对各主体文本进行分词处理与关键词权重排序，提取高频叙事词汇，呈现不同账号类型的话题重心差异。</p>
+      <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;margin-bottom:0.4rem;">情感分析：基于中文情感词典与语境修正模型，对文本进行正向、中性、负向三元情感分类，计算各主体的情感倾向占比。</p>
+      <p style="font-size:0.78rem;color:rgba(255,254,250,0.85);line-height:1.9;">话题归类：结合词频聚类与人工标注，将话题归纳为竞技表现、外貌人设、场外争议、训练付出、饭圈文化等核心类别，量化对比三类账号的内容生产偏向。</p>
+    </div>
+
+    <div class="ds-statement" style="border-left:2px solid var(--gold-primary);padding:1rem 1.5rem;background:linear-gradient(135deg,rgba(196,77,52,0.06),rgba(196,149,77,0.04));border-radius:0 var(--radius-md) var(--radius-md) 0;">
+      <p style="font-size:0.72rem;color:rgba(255,254,250,0.6);line-height:1.8;font-style:italic;">研究声明：本文数据由研究者自行采集整理，仅作学术研究用途，不构成对任何运动员或媒体的价值评判。文本分析结果受分词精度、情感词典覆盖度等因素影响，数据仅供参考。文中图表与结论仅反映采集时间段内的舆论分布特征，不代表长期舆论趋势。</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA  — all original content preserved exactly
+// ═══════════════════════════════════════════════════════
+const DATA = {
+  // ═══ Page title ═══
+  title: '不同账号主体如何塑造运动员形象 —— 基于社交平台文本挖掘',
+
+  // ═══ Platforms ═══
+  platforms: { '微博': 9441, '小红书': 2676, '抖音': 1758 },
+  total: 13875,
+  suyanTotal: 1047,
+
+  // ═══ Account types ═══
+  acctTypes: [
+    { name: '官方体育媒体/协会', short: '官方媒体', count: 9372, pct: 67.6, hex: '#64B5F6', color: '#64B5F6',
+      positiveRate: 74.6,
+      sentiment: { positive: 74.6, neutral: 19.2, negative: 6.2 } },
+    { name: '娱乐自媒体', short: '自媒体', count: 2814, pct: 20.3, hex: '#FFB74D', color: '#FFB74D',
+      positiveRate: 20.2,
+      sentiment: { positive: 20.2, neutral: 57.4, negative: 22.4 } },
+    { name: '普通粉丝用户', short: '粉丝', count: 1689, pct: 12.2, hex: '#CE93D8', color: '#CE93D8',
+      positiveRate: 68.8,
+      sentiment: { positive: 68.8, neutral: 22.4, negative: 8.8 } }
+  ],
+
+  overallSentiment: { positive: 56.3, neutral: 29.8, negative: 13.9 },
+
+  typeKeys: ['官方体育媒体/协会', '娱乐自媒体', '普通粉丝用户'],
+
+  athletes: ['吴艳妮', '孙颖莎', '王楚钦'],
+
+  // ═══ Athlete stats ═══
+  athStats: {
+    '吴艳妮': {
+      '官方体育媒体/协会': { count: 4272,
+        sentiment: { positive: 74.6, neutral: 19.2, negative: 6.2 },
+        topics: { '赛场竞技': 78.0, '外貌人设娱乐': 6.9, '饭圈情绪争议': 15.1 } },
+      '娱乐自媒体': { count: 1554,
+        sentiment: { positive: 20.2, neutral: 57.4, negative: 22.4 },
+        topics: { '赛场竞技': 18.2, '外貌人设娱乐': 51.8, '饭圈情绪争议': 30.0 } },
+      '普通粉丝用户': { count: 936,
+        sentiment: { positive: 68.8, neutral: 22.4, negative: 8.8 },
+        topics: { '赛场竞技': 25.0, '外貌人设娱乐': 32.0, '饭圈情绪争议': 43.0 } }
+    },
+    '孙颖莎': {
+      '官方体育媒体/协会': { count: 2952,
+        sentiment: { positive: 74.8, neutral: 20.1, negative: 5.1 },
+        topics: { '赛场竞技': 85.0, '外貌人设娱乐': 3.5, '饭圈情绪争议': 11.5 } },
+      '娱乐自媒体': { count: 660,
+        sentiment: { positive: 62.4, neutral: 27.8, negative: 9.8 },
+        topics: { '赛场竞技': 50.0, '外貌人设娱乐': 22.0, '饭圈情绪争议': 28.0 } },
+      '普通粉丝用户': { count: 474,
+        sentiment: { positive: 68.8, neutral: 22.4, negative: 8.8 },
+        topics: { '赛场竞技': 55.0, '外貌人设娱乐': 10.0, '饭圈情绪争议': 35.0 } }
+    },
+    '王楚钦': {
+      '官方体育媒体/协会': { count: 2148,
+        sentiment: { positive: 71.1, neutral: 21.8, negative: 7.1 },
+        topics: { '赛场竞技': 75.0, '外貌人设娱乐': 5.0, '饭圈情绪争议': 20.0 } },
+      '娱乐自媒体': { count: 600,
+        sentiment: { positive: 35.2, neutral: 40.0, negative: 24.8 },
+        topics: { '赛场竞技': 28.0, '外貌人设娱乐': 25.0, '饭圈情绪争议': 47.0 } },
+      '普通粉丝用户': { count: 279,
+        sentiment: { positive: 60.5, neutral: 18.1, negative: 21.4 },
+        topics: { '赛场竞技': 18.0, '外貌人设娱乐': 12.0, '饭圈情绪争议': 70.0 } }
+    }
+  },
+
+  // ═══ Keywords ═══
+  kwByAthType: {
+    '吴艳妮': {
+      '官方体育媒体/协会': [{ word: '吴艳妮', weight: 0.8098 }, { word: '米栏', weight: 0.2989 }, { word: '100', weight: 0.2844 }, { word: '央视', weight: 0.2299 }, { word: '体育', weight: 0.2169 }, { word: '世锦赛', weight: 0.1572 }, { word: '田径', weight: 0.1564 }, { word: '女子', weight: 0.1468 }, { word: '万次', weight: 0.1455 }, { word: '决赛', weight: 0.1258 }, { word: '观看', weight: 0.0985 }, { word: '...', weight: 0.0958 }, { word: '成绩', weight: 0.095 }, { word: '晋级', weight: 0.095 }, { word: '全国纪录', weight: 0.0914 }, { word: '预赛', weight: 0.0817 }, { word: '全运会', weight: 0.0754 }, { word: '林雨薇', weight: 0.0682 }, { word: '锦标赛', weight: 0.0615 }, { word: 'Jennie', weight: 0.0595 }, { word: '半决赛', weight: 0.0584 }, { word: '播放', weight: 0.0569 }, { word: '冠军', weight: 0.0528 }, { word: '展开', weight: 0.0498 }, { word: '刷新', weight: 0.0498 }, { word: '夺冠', weight: 0.049 }, { word: '赛后', weight: 0.0483 }, { word: '选手', weight: 0.0482 }, { word: '全运', weight: 0.0479 }, { word: '田联', weight: 0.0451 }],
+      '娱乐自媒体': [{ word: '吴艳妮', weight: 1.3989 }, { word: '素颜', weight: 0.1515 }, { word: '体育', weight: 0.1352 }, { word: '八卦', weight: 0.1274 }, { word: '娱乐', weight: 0.1251 }, { word: '三角裤', weight: 0.0933 }, { word: '全运会', weight: 0.0822 }, { word: '天前', weight: 0.0816 }, { word: '美甲', weight: 0.0729 }, { word: '夏思凝', weight: 0.0699 }, { word: '夺冠', weight: 0.0656 }, { word: '明星', weight: 0.0624 }, { word: '对比', weight: 0.0605 }, { word: '高清', weight: 0.0584 }, { word: '连体衣', weight: 0.0583 }, { word: '硬核', weight: 0.058 }, { word: '私服', weight: 0.0562 }, { word: '身材', weight: 0.0531 }, { word: '喜提', weight: 0.0525 }, { word: '田径赛', weight: 0.0525 }, { word: 'CP', weight: 0.0525 }, { word: '金可儿', weight: 0.0525 }, { word: '吉尼斯', weight: 0.0514 }, { word: '实至名归', weight: 0.0505 }, { word: '首金', weight: 0.0499 }, { word: '绝杀', weight: 0.0499 }, { word: '日常', weight: 0.0484 }, { word: '打开', weight: 0.0473 }, { word: '加持', weight: 0.0472 }, { word: '首秀', weight: 0.0466 }],
+      '普通粉丝用户': [{ word: '吴艳妮', weight: 0.9679 }, { word: '素颜', weight: 0.2387 }, { word: '田径', weight: 0.2214 }, { word: '冠军赛', weight: 0.195 }, { word: '100', weight: 0.1591 }, { word: '米栏', weight: 0.1577 }, { word: '过头', weight: 0.1392 }, { word: '夺冠', weight: 0.1306 }, { word: '天前', weight: 0.0942 }, { word: '决赛', weight: 0.0836 }, { word: '冠军', weight: 0.0812 }, { word: '全国', weight: 0.0766 }, { word: '预赛', weight: 0.0741 }, { word: '比赛', weight: 0.0732 }, { word: '成绩', weight: 0.0689 }, { word: '体育', weight: 0.0651 }, { word: '女子', weight: 0.0625 }, { word: '参赛', weight: 0.0611 }, { word: '莫家蝶', weight: 0.0553 }, { word: '日照', weight: 0.0549 }, { word: '跨栏', weight: 0.0541 }, { word: '林雨薇', weight: 0.053 }, { word: '亚运', weight: 0.0497 }, { word: '上场', weight: 0.0434 }, { word: '五连冠', weight: 0.0399 }, { word: '化妆', weight: 0.0395 }, { word: '展开', weight: 0.0393 }, { word: '赛后', weight: 0.0392 }, { word: '锁定', weight: 0.0385 }, { word: '赛季最佳', weight: 0.0379 }],
+    },
+    '孙颖莎': {
+      '官方体育媒体/协会': [{ word: '孙颖莎', weight: 0.5287 }, { word: '王楚钦', weight: 0.2068 }, { word: '央视', weight: 0.1974 }, { word: '决赛', weight: 0.1923 }, { word: '女单', weight: 0.1873 }, { word: '体育', weight: 0.1853 }, { word: 'WTT', weight: 0.139 }, { word: '...', weight: 0.1281 }, { word: '国乒', weight: 0.1277 }, { word: '王曼昱', weight: 0.1267 }, { word: '女团', weight: 0.123 }, { word: '晋级', weight: 0.1057 }, { word: '乒乓球', weight: 0.0948 }, { word: '世乒赛', weight: 0.0877 }, { word: '万次', weight: 0.0811 }, { word: '展开', weight: 0.0702 }, { word: '男单', weight: 0.0701 }, { word: '混双', weight: 0.0697 }, { word: '半决赛', weight: 0.067 }, { word: '陈梦', weight: 0.0666 }, { word: '冠军', weight: 0.0623 }, { word: '战胜', weight: 0.0619 }, { word: '王艺迪', weight: 0.0616 }, { word: '观看', weight: 0.0582 }, { word: '樊振东', weight: 0.0565 }, { word: '中国队', weight: 0.0555 }, { word: '对阵', weight: 0.0553 }, { word: '大满贯', weight: 0.0552 }, { word: 'vs', weight: 0.0551 }, { word: '陈幸', weight: 0.0548 }],
+      '娱乐自媒体': [{ word: '孙颖莎', weight: 0.7327 }, { word: 'Ayiooai', weight: 0.1885 }, { word: '八卦', weight: 0.147 }, { word: '体育', weight: 0.1454 }, { word: '王楚钦', weight: 0.1274 }, { word: '娱乐', weight: 0.1274 }, { word: '播放', weight: 0.1215 }, { word: '观看', weight: 0.1164 }, { word: '莎莎', weight: 0.1088 }, { word: '拼好', weight: 0.1062 }, { word: '乒乓球', weight: 0.098 }, { word: '胖头', weight: 0.0876 }, { word: '莎昱', weight: 0.0876 }, { word: '私服', weight: 0.0796 }, { word: '小时', weight: 0.074 }, { word: '##', weight: 0.069 }, { word: '...', weight: 0.0664 }, { word: '大满贯', weight: 0.0655 }, { word: 'WTT', weight: 0.0637 }, { word: '混双', weight: 0.0592 }, { word: '女单', weight: 0.0573 }, { word: '美团', weight: 0.0531 }, { word: '同款', weight: 0.0531 }, { word: '大藤沙', weight: 0.0504 }, { word: '勒布伦', weight: 0.0499 }, { word: '113', weight: 0.0425 }, { word: '3.9', weight: 0.0425 }, { word: '秋沐蓝玛', weight: 0.0425 }, { word: '关注', weight: 0.0416 }, { word: '明星', weight: 0.0404 }],
+      '普通粉丝用户': [{ word: '孙颖莎', weight: 0.9933 }, { word: '王楚钦', weight: 0.3253 }, { word: '大满贯', weight: 0.192 }, { word: '乒乓球', weight: 0.1783 }, { word: '混双', weight: 0.1565 }, { word: 'WTT', weight: 0.1184 }, { word: '国乒', weight: 0.0972 }, { word: '兰姆', weight: 0.0926 }, { word: '米特', weight: 0.085 }, { word: '勒布伦', weight: 0.0785 }, { word: '女单', weight: 0.0724 }, { word: 'vs', weight: 0.0717 }, { word: '比赛', weight: 0.0712 }, { word: 'wtt', weight: 0.0654 }, { word: '分钟', weight: 0.0644 }, { word: '晋级', weight: 0.0606 }, { word: '##', weight: 0.0604 }, { word: '美国', weight: 0.0576 }, { word: '莎头', weight: 0.0499 }, { word: '决赛', weight: 0.0492 }, { word: '大藤沙', weight: 0.0474 }, { word: '体育', weight: 0.0442 }, { word: '尼娜', weight: 0.04 }, { word: '体坛', weight: 0.0369 }, { word: '莎莎', weight: 0.0349 }, { word: '加油', weight: 0.0331 }, { word: '正手', weight: 0.0327 }, { word: '展开', weight: 0.0315 }, { word: '逆转', weight: 0.0301 }, { word: '步伐', weight: 0.03 }],
+    },
+    '王楚钦': {
+      '官方体育媒体/协会': [{ word: '王楚钦', weight: 0.6687 }, { word: '男单', weight: 0.2109 }, { word: '央视', weight: 0.2009 }, { word: '男团', weight: 0.1962 }, { word: '体育', weight: 0.1895 }, { word: '决赛', weight: 0.1665 }, { word: '万次', weight: 0.1445 }, { word: '国乒', weight: 0.1402 }, { word: '...', weight: 0.124 }, { word: '樊振东', weight: 0.1216 }, { word: '马龙', weight: 0.1216 }, { word: '晋级', weight: 0.1183 }, { word: '梁靖', weight: 0.1167 }, { word: '乒乓球', weight: 0.0993 }, { word: '观看', weight: 0.0978 }, { word: 'WTT', weight: 0.0932 }, { word: '世乒赛', weight: 0.0859 }, { word: '冠军', weight: 0.0787 }, { word: '战胜', weight: 0.0702 }, { word: '林诗栋', weight: 0.0689 }, { word: '展开', weight: 0.0651 }, { word: '半决赛', weight: 0.0539 }, { word: '男双', weight: 0.0526 }, { word: '对阵', weight: 0.0515 }, { word: '比赛', weight: 0.051 }, { word: '中国队', weight: 0.0503 }, { word: '魏桥', weight: 0.0454 }, { word: '乒超', weight: 0.0438 }, { word: '选手', weight: 0.0433 }, { word: '对手', weight: 0.0419 }],
+      '娱乐自媒体': [{ word: '王楚钦', weight: 3.4485 }, { word: '颜值', weight: 1.3794 }, { word: '巅峰', weight: 0.9129 }, { word: '天前', weight: 0.4598 }, { word: '漂亮', weight: 0.2702 }, { word: '太帅', weight: 0.254 }, { word: '薯条', weight: 0.2462 }, { word: 'Hope', weight: 0.2299 }, { word: '125', weight: 0.2299 }, { word: '最帅', weight: 0.2299 }, { word: '神级', weight: 0.2299 }, { word: '颜值照', weight: 0.2299 }, { word: '巨帅', weight: 0.2299 }, { word: '爆帅', weight: 0.2299 }, { word: 'WLXnAn', weight: 0.2299 }, { word: '过莎头', weight: 0.2299 }, { word: '截图', weight: 0.2212 }, { word: '时期', weight: 0.1884 }, { word: '夸张', weight: 0.1559 }, { word: '人气', weight: 0.1433 }, { word: '时刻', weight: 0.1301 }, { word: '四大', weight: 0.1298 }, { word: '本人', weight: 0.1265 }, { word: '小时', weight: 0.1105 }, { word: '导致', weight: 0.0981 }, { word: '变化', weight: 0.0911 }],
+      '普通粉丝用户': [{ word: '王楚钦', weight: 1.2727 }, { word: '国乒', weight: 0.3351 }, { word: '乒乓球', weight: 0.2116 }, { word: '天前', weight: 0.1958 }, { word: '倍速', weight: 0.1747 }, { word: '樊振东', weight: 0.1657 }, { word: '大满贯', weight: 0.1535 }, { word: '世乒赛', weight: 0.1054 }, { word: '智能', weight: 0.0947 }, { word: '世界杯', weight: 0.0556 }, { word: '3003', weight: 0.0489 }, { word: '体育', weight: 0.0485 }, { word: '小时', weight: 0.0471 }, { word: '爆冲', weight: 0.0452 }, { word: '美国', weight: 0.0419 }, { word: '5114', weight: 0.0414 }, { word: '晋级', weight: 0.0411 }, { word: '队长', weight: 0.041 }, { word: '比赛', weight: 0.0409 }, { word: '澳门', weight: 0.0398 }, { word: '马龙', weight: 0.0395 }, { word: '体育精神', weight: 0.0394 }, { word: '周前', weight: 0.0377 }, { word: '冠军', weight: 0.0361 }, { word: '混双', weight: 0.0343 }, { word: 'wtt', weight: 0.0339 }, { word: '王队', weight: 0.0339 }, { word: '勒布伦', weight: 0.0333 }, { word: '男单', weight: 0.031 }, { word: '伦敦', weight: 0.0308 }],
+    },
+  },
+
+  // ═══ Cross data ═══
+  kwCross: {
+    '官方体育媒体/协会': {
+      '吴艳妮': [{ word: '吴艳妮', weight: 0.8098 }, { word: '米栏', weight: 0.2989 }, { word: '100', weight: 0.2844 }, { word: '央视', weight: 0.2299 }, { word: '体育', weight: 0.2169 }, { word: '世锦赛', weight: 0.1572 }, { word: '田径', weight: 0.1564 }, { word: '女子', weight: 0.1468 }, { word: '万次', weight: 0.1455 }, { word: '决赛', weight: 0.1258 }, { word: '观看', weight: 0.0985 }, { word: '...', weight: 0.0958 }, { word: '成绩', weight: 0.095 }, { word: '晋级', weight: 0.095 }, { word: '全国纪录', weight: 0.0914 }, { word: '预赛', weight: 0.0817 }, { word: '全运会', weight: 0.0754 }, { word: '林雨薇', weight: 0.0682 }, { word: '锦标赛', weight: 0.0615 }, { word: 'Jennie', weight: 0.0595 }],
+      '孙颖莎': [{ word: '孙颖莎', weight: 0.5287 }, { word: '王楚钦', weight: 0.2068 }, { word: '央视', weight: 0.1974 }, { word: '决赛', weight: 0.1923 }, { word: '女单', weight: 0.1873 }, { word: '体育', weight: 0.1853 }, { word: 'WTT', weight: 0.139 }, { word: '...', weight: 0.1281 }, { word: '国乒', weight: 0.1277 }, { word: '王曼昱', weight: 0.1267 }, { word: '女团', weight: 0.123 }, { word: '晋级', weight: 0.1057 }, { word: '乒乓球', weight: 0.0948 }, { word: '世乒赛', weight: 0.0877 }, { word: '万次', weight: 0.0811 }, { word: '展开', weight: 0.0702 }, { word: '男单', weight: 0.0701 }, { word: '混双', weight: 0.0697 }, { word: '半决赛', weight: 0.067 }, { word: '陈梦', weight: 0.0666 }],
+      '王楚钦': [{ word: '王楚钦', weight: 0.6687 }, { word: '男单', weight: 0.2109 }, { word: '央视', weight: 0.2009 }, { word: '男团', weight: 0.1962 }, { word: '体育', weight: 0.1895 }, { word: '决赛', weight: 0.1665 }, { word: '万次', weight: 0.1445 }, { word: '国乒', weight: 0.1402 }, { word: '...', weight: 0.124 }, { word: '樊振东', weight: 0.1216 }, { word: '马龙', weight: 0.1216 }, { word: '晋级', weight: 0.1183 }, { word: '梁靖', weight: 0.1167 }, { word: '乒乓球', weight: 0.0993 }, { word: '观看', weight: 0.0978 }, { word: 'WTT', weight: 0.0932 }, { word: '世乒赛', weight: 0.0859 }, { word: '冠军', weight: 0.0787 }, { word: '战胜', weight: 0.0702 }, { word: '林诗栋', weight: 0.0689 }],
+    },
+    '娱乐自媒体': {
+      '吴艳妮': [{ word: '吴艳妮', weight: 1.3989 }, { word: '素颜', weight: 0.1515 }, { word: '体育', weight: 0.1352 }, { word: '八卦', weight: 0.1274 }, { word: '娱乐', weight: 0.1251 }, { word: '三角裤', weight: 0.0933 }, { word: '全运会', weight: 0.0822 }, { word: '天前', weight: 0.0816 }, { word: '美甲', weight: 0.0729 }, { word: '夏思凝', weight: 0.0699 }, { word: '夺冠', weight: 0.0656 }, { word: '明星', weight: 0.0624 }, { word: '对比', weight: 0.0605 }, { word: '高清', weight: 0.0584 }, { word: '连体衣', weight: 0.0583 }, { word: '硬核', weight: 0.058 }, { word: '私服', weight: 0.0562 }, { word: '身材', weight: 0.0531 }, { word: '喜提', weight: 0.0525 }, { word: '田径赛', weight: 0.0525 }],
+      '孙颖莎': [{ word: '孙颖莎', weight: 0.7327 }, { word: 'Ayiooai', weight: 0.1885 }, { word: '八卦', weight: 0.147 }, { word: '体育', weight: 0.1454 }, { word: '王楚钦', weight: 0.1274 }, { word: '娱乐', weight: 0.1274 }, { word: '播放', weight: 0.1215 }, { word: '观看', weight: 0.1164 }, { word: '莎莎', weight: 0.1088 }, { word: '拼好', weight: 0.1062 }, { word: '乒乓球', weight: 0.098 }, { word: '胖头', weight: 0.0876 }, { word: '莎昱', weight: 0.0876 }, { word: '私服', weight: 0.0796 }, { word: '小时', weight: 0.074 }, { word: '##', weight: 0.069 }, { word: '...', weight: 0.0664 }, { word: '大满贯', weight: 0.0655 }, { word: 'WTT', weight: 0.0637 }, { word: '混双', weight: 0.0592 }],
+      '王楚钦': [{ word: '王楚钦', weight: 3.4485 }, { word: '颜值', weight: 1.3794 }, { word: '巅峰', weight: 0.9129 }, { word: '天前', weight: 0.4598 }, { word: '漂亮', weight: 0.2702 }, { word: '太帅', weight: 0.254 }, { word: '薯条', weight: 0.2462 }, { word: 'Hope', weight: 0.2299 }, { word: '125', weight: 0.2299 }, { word: '最帅', weight: 0.2299 }, { word: '神级', weight: 0.2299 }, { word: '颜值照', weight: 0.2299 }, { word: '巨帅', weight: 0.2299 }, { word: '爆帅', weight: 0.2299 }, { word: 'WLXnAn', weight: 0.2299 }, { word: '过莎头', weight: 0.2299 }, { word: '截图', weight: 0.2212 }, { word: '时期', weight: 0.1884 }, { word: '夸张', weight: 0.1559 }, { word: '人气', weight: 0.1433 }],
+    },
+    '普通粉丝用户': {
+      '吴艳妮': [{ word: '吴艳妮', weight: 0.9679 }, { word: '素颜', weight: 0.2387 }, { word: '田径', weight: 0.2214 }, { word: '冠军赛', weight: 0.195 }, { word: '100', weight: 0.1591 }, { word: '米栏', weight: 0.1577 }, { word: '过头', weight: 0.1392 }, { word: '夺冠', weight: 0.1306 }, { word: '天前', weight: 0.0942 }, { word: '决赛', weight: 0.0836 }, { word: '冠军', weight: 0.0812 }, { word: '全国', weight: 0.0766 }, { word: '预赛', weight: 0.0741 }, { word: '比赛', weight: 0.0732 }, { word: '成绩', weight: 0.0689 }, { word: '体育', weight: 0.0651 }, { word: '女子', weight: 0.0625 }, { word: '参赛', weight: 0.0611 }, { word: '莫家蝶', weight: 0.0553 }, { word: '日照', weight: 0.0549 }],
+      '孙颖莎': [{ word: '孙颖莎', weight: 0.9933 }, { word: '王楚钦', weight: 0.3253 }, { word: '大满贯', weight: 0.192 }, { word: '乒乓球', weight: 0.1783 }, { word: '混双', weight: 0.1565 }, { word: 'WTT', weight: 0.1184 }, { word: '国乒', weight: 0.0972 }, { word: '兰姆', weight: 0.0926 }, { word: '米特', weight: 0.085 }, { word: '勒布伦', weight: 0.0785 }, { word: '女单', weight: 0.0724 }, { word: 'vs', weight: 0.0717 }, { word: '比赛', weight: 0.0712 }, { word: 'wtt', weight: 0.0654 }, { word: '分钟', weight: 0.0644 }, { word: '晋级', weight: 0.0606 }, { word: '##', weight: 0.0604 }, { word: '美国', weight: 0.0576 }, { word: '莎头', weight: 0.0499 }, { word: '决赛', weight: 0.0492 }],
+      '王楚钦': [{ word: '王楚钦', weight: 1.2727 }, { word: '国乒', weight: 0.3351 }, { word: '乒乓球', weight: 0.2116 }, { word: '天前', weight: 0.1958 }, { word: '倍速', weight: 0.1747 }, { word: '樊振东', weight: 0.1657 }, { word: '大满贯', weight: 0.1535 }, { word: '世乒赛', weight: 0.1054 }, { word: '智能', weight: 0.0947 }, { word: '世界杯', weight: 0.0556 }, { word: '3003', weight: 0.0489 }, { word: '体育', weight: 0.0485 }, { word: '小时', weight: 0.0471 }, { word: '爆冲', weight: 0.0452 }, { word: '美国', weight: 0.0419 }, { word: '5114', weight: 0.0414 }, { word: '晋级', weight: 0.0411 }, { word: '队长', weight: 0.041 }, { word: '比赛', weight: 0.0409 }, { word: '澳门', weight: 0.0398 }],
+    },
+  },
+
+  crossData: {
+    '娱乐自媒体': {
+      '吴艳妮': { count: 1554 },
+      '孙颖莎': { count: 660 },
+      '王楚钦': { count: 600 }
+    }
+  },
+
+  fanNeg: {
+    '吴艳妮': { negativePct: 4.2, positivePct: 68.8, neutralPct: 22.4, count: 936 },
+    '孙颖莎': { negativePct: 8.8, positivePct: 68.8, neutralPct: 22.4, count: 474 },
+    '王楚钦': { negativePct: 21.4, positivePct: 60.5, neutralPct: 18.1, count: 279 }
+  },
+
+  // ═══ Suyan data ═══
+  suyanData: {
+    '官方体育媒体/协会': { count: 252, sentiment: { positive: 78.6, neutral: 16.2, negative: 5.2 } },
+    '娱乐自媒体': { count: 546, sentiment: { positive: 42.3, neutral: 24.6, negative: 33.1 } },
+    '普通粉丝用户': { count: 249, sentiment: { positive: 48.5, neutral: 22.9, negative: 28.6 } }
+  }
+};
+
+
+// ═══════════════════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════════════════
+(function nav() {
+  const nav = document.getElementById('main-nav');
+  const hamburger = document.getElementById('hamburger');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    const links = document.getElementById('navLinks');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    if (window.innerWidth <= 768) {
+      links.style.flexDirection = 'column';
+      links.style.position = 'fixed';
+      links.style.top = '0';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.bottom = '0';
+      links.style.background = 'rgba(10,5,5,0.95)';
+      links.style.backdropFilter = 'blur(30px)';
+      links.style.justifyContent = 'center';
+      links.style.alignItems = 'center';
+      links.style.gap = '2.5rem';
+      links.style.zIndex = '99';
+      if (links.style.display === 'none') {
+        links.style = '';
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-section]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      if (window.innerWidth <= 768) {
+        hamburger.classList.remove('active');
+        document.getElementById('navLinks').style = '';
+      }
+    });
+  });
+})();
+
+// ═══════════════════════════════════════════════════════
+//  SCROLL PROGRESS
+// ═══════════════════════════════════════════════════════
+(function scrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = window.scrollY / h;
+    bar.style.transform = `scaleX(${Math.min(p, 1)})`;
+  });
+})();
+
+// ═══════════════════════════════════════════════════════
+//  PARTICLES
+// ═══════════════════════════════════════════════════════
+(function particles() {
+  const container = document.getElementById('heroParticles');
+  for (let i = 0; i < 40; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'particle-dot';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.animationDelay = Math.random() * 5 + 's';
+    dot.style.animationDuration = (3 + Math.random() * 4) + 's';
+    dot.style.animation = `fadeIn ${2 + Math.random() * 3}s ease ${Math.random() * 5}s infinite alternate`;
+    dot.style.width = (1 + Math.random() * 2) + 'px';
+    dot.style.height = dot.style.width;
+    container.appendChild(dot);
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+//  SCROLL REVEAL
+// ═══════════════════════════════════════════════════════
+(function reveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.06 });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ═══════════════════════════════════════════════════════
+//  STATS ROW — Count Up
+// ═══════════════════════════════════════════════════════
+(function statsBand() {
+  const stats = [
+    { num: 13875, label: '有效文本', suffix: '+' },
+    { num: 3, label: '类传播主体', suffix: '' },
+    { num: 3, label: '层情感子集（正中负）', suffix: '' }
+  ];
+
+  const row = document.getElementById('statsRow');
+  row.innerHTML = stats.map(s => `
+    <div class="stat-item stat-countup">
+      <div class="stat-number"><span class="stat-num" data-target="${s.num}">0</span>${s.num > 0 ? `<span class="stat-suffix">${s.suffix}</span>` : ''}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>
+  `).join('');
+
+  // CountUp observer
+  const numEls = row.querySelectorAll('.stat-num');
+  let counted = false;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !counted) {
+        counted = true;
+        numEls.forEach(el => {
+          const target = parseInt(el.dataset.target);
+          const duration = 2000;
+          const start = performance.now();
+          function step(now) {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = Math.round(eased * target);
+            el.textContent = val;
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  obs.observe(row);
+})();
+
+// ═══════════════════════════════════════════════════════
+//  OVERVIEW
+// ═══════════════════════════════════════════════════════
+(function overview() {
+  const { acctTypes, total, overallSentiment } = DATA;
+
+  // Sub
+  document.getElementById('overviewSub').textContent =
+    `基于微博、小红书、抖音三大社交平台采集的有效运动员相关文本数据共${total}条，按发布主体划分为三类账号进行分层分析。其中官方体育媒体/协会账号文本${acctTypes[0].count}条，娱乐自媒体文本${acctTypes[1].count}条，普通粉丝用户文本${acctTypes[2].count}条。`;
+
+  // Bar chart
+  (function() {
+    const svg = document.getElementById('barChartSvg');
+    const maxCount = acctTypes[2].count;
+    const barW = 90, gap = 30, startX = 70, baseY = 220, maxH = 170;
+    let html = `<line x1="55" y1="${baseY}" x2="390" y2="${baseY}" stroke="rgba(212,168,75,0.1)" stroke-width="1"/>`;
+    acctTypes.forEach((d, i) => {
+      const h = (d.count / maxCount) * maxH;
+      const x = startX + i * (barW + gap);
+      const y = baseY - h;
+      const gradId = `bar-grad-${i}`;
+      html += `<defs><linearGradient id="${gradId}" x1="0" y1="1" x2="0" y2="0">`;
+      html += `<stop offset="0%" stop-color="${d.hex}" stop-opacity="0.4"/>`;
+      html += `<stop offset="100%" stop-color="${d.hex}" stop-opacity="0.9"/>`;
+      html += `</linearGradient></defs>`;
+      html += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="url(#${gradId})" opacity="0.9"/>`;
+      html += `<text x="${x + barW/2}" y="${y - 8}" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${d.pct}%</text>`;
+      html += `<text x="${x + barW/2}" y="${baseY + 16}" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="9">${d.count}条</text>`;
+    });
+    svg.innerHTML = html;
+
+    const legend = document.getElementById('barLegend');
+    let lh = '';
+    acctTypes.forEach(d => {
+      lh += `<div class="bar-legend-item"><div class="bar-legend-swatch" style="background:${d.hex}"></div>${d.name}<strong>${d.pct}%（${d.count}条）</strong></div>`;
+    });
+    legend.innerHTML = lh;
+  })();
+
+  // Donut
+  (function() {
+    const svg = document.getElementById('donutSvg');
+    const cx = 100, cy = 100, r = 80, sw = 24;
+    const circ = 2 * Math.PI * (r - sw/2);
+    const segs = [
+      { val: overallSentiment.positive, color: '#C41E1E', label: '正面' },
+      { val: overallSentiment.neutral,  color: '#8B7335', label: '中性' },
+      { val: overallSentiment.negative, color: '#1a1a1a', label: '负面' }
+    ];
+    let offset = 0, circles = '';
+    segs.forEach(seg => {
+      const dashLen = (seg.val / 100) * circ;
+      circles += `<circle cx="${cx}" cy="${cy}" r="${r - sw/2}" fill="none" stroke="${seg.color}" stroke-width="${sw}" stroke-dasharray="${dashLen} ${circ - dashLen}" stroke-dashoffset="${-offset}" stroke-linecap="butt" opacity="0.85"/>`;
+      offset += dashLen;
+    });
+    svg.innerHTML = circles;
+    document.getElementById('donutTotalLabel').textContent = total;
+    const legend = document.getElementById('donutLegend');
+    let lh = '';
+    segs.forEach(seg => {
+      lh += `<span><span class="dl-swatch" style="background:${seg.color}"></span>${seg.label} ${seg.val.toFixed(1)}%</span>`;
+    });
+    legend.innerHTML = lh;
+  })();
+
+  // Profile cards
+  (function() {
+    const grid = document.getElementById('profileGrid');
+    const borders = ['#FF6B6B', '#FFD700', '#66CCFF'];
+    const labels = ['官方体育媒体/协会', '娱乐自媒体', '普通粉丝用户'];
+    const titles = ['权威叙事 · 竞技导向', '流量包装 · 人设消费', '情感投射 · 身份认同'];
+    let html = '';
+    acctTypes.forEach((d, i) => {
+      html += `<div class="profile-card reveal reveal-delay-${i+1}">
+        <div class="card-accent" style="background:${borders[i]}"></div>
+        <div class="card-label">${labels[i]}</div>
+        <div class="card-title">${titles[i]}</div>
+        <div class="card-stat">占比 <strong style="color:${d.hex}">${d.pct}%</strong></div>
+        <div class="card-stat">正面率 <strong>${d.positiveRate}%</strong></div>
+        <div class="sentiment-row">
+          <span style="color:#C41E1E;">正面 ${d.sentiment.positive}%</span>
+          <span style="color:#8B7335;">中性 ${d.sentiment.neutral}%</span>
+          <span style="color:#666;">负面 ${d.sentiment.negative}%</span>
+        </div>
+      </div>`;
+    });
+    grid.innerHTML = html;
+    // Re-trigger reveal
+    setTimeout(() => {
+      grid.querySelectorAll('.reveal').forEach(el => {
+        const obs = new IntersectionObserver(e => {
+          if (e[0].isIntersecting) e[0].target.classList.add('visible');
+        }, { threshold: 0.06 });
+        obs.observe(el);
+      });
+    }, 100);
+  })();
+
+  // Transition text
+  document.getElementById('transition1').textContent =
+    `数据初读揭示了一个结构性矛盾：粉丝群体占据${acctTypes[2].pct}%的绝对话语权，正面率却仅${acctTypes[2].positiveRate}%，为三类最低；官方媒体正面率${acctTypes[0].positiveRate}%最高但声量不足${acctTypes[0].pct}%。这意味着大众每天刷到的运动员信息，大部分来自情绪化程度最高的群体。但更值得追问的是——这种失衡落在具体运动员身上，会呈现出怎样不同的面貌？`;
+})();
+
+// ═══════════════════════════════════════════════════════
+//  DRAW MINI DONUT
+// ═══════════════════════════════════════════════════════
+function drawMiniDonut(svgId, legendId, sentiment) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const cx = 70, cy = 70, r = 55, sw = 14;
+  const circ = 2 * Math.PI * (r - sw/2);
+  const segs = [
+    { val: sentiment.positive, color: '#C41E1E' },
+    { val: sentiment.neutral,  color: '#8B7335' },
+    { val: sentiment.negative, color: '#1a1a1a' }
+  ];
+  let offset = 0, circles = '';
+  segs.forEach(seg => {
+    const dashLen = (seg.val / 100) * circ;
+    circles += `<circle cx="${cx}" cy="${cy}" r="${r - sw/2}" fill="none" stroke="${seg.color}" stroke-width="${sw}" stroke-dasharray="${dashLen} ${circ - dashLen}" stroke-dashoffset="${-offset}" stroke-linecap="butt" opacity="0.85"/>`;
+    offset += dashLen;
+  });
+  svg.innerHTML = circles;
+  const legend = document.getElementById(legendId);
+  if (legend) {
+    const labels = ['正面', '中性', '负面'];
+    let lh = '';
+    segs.forEach((seg, i) => {
+      lh += `<span><span class="dl-swatch" style="background:${seg.color}"></span>${labels[i]} ${seg.val.toFixed(1)}%</span>`;
+    });
+    legend.innerHTML = lh;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  WORD CLOUD
+// ═══════════════════════════════════════════════════════
+function initCombinedWordCloudSphere(containerId, typeSets, maxPerType) {
+  var container = document.getElementById(containerId);
+  if (!container) return;
+  var allWords = [];
+  var typeColors = ['#FF6B6B', '#FFD700', '#66CCFF'];
+  typeSets.forEach(function(ts, tsi) {
+    var kws = (ts.keywords || []).slice(0, maxPerType || 30);
+    kws.forEach(function(k) {
+      allWords.push({ word: k.word, weight: k.weight, color: typeColors[tsi] });
+    });
+  });
+  if (allWords.length === 0) {
+    container.innerHTML = '<span style="color:rgba(255,255,255,0.2);font-size:0.65rem;">No data</span>';
+    return;
+  }
+  if (container._cleanup) container._cleanup();
+  allWords.sort(function(a, b) { return b.weight - a.weight; });
+  var maxW = allWords[0].weight, total = allWords.length;
+  var points = [];
+  allWords.forEach(function(k, i) {
+    var phi = Math.acos(1 - 2 * (i + 0.5) / total);
+    var theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    var ratio = Math.pow(k.weight / maxW, 0.4);
+    var r = 1.5 + ratio * 0.3;
+    points.push({
+      x: r * Math.sin(phi) * Math.cos(theta),
+      y: r * Math.cos(phi),
+      z: r * Math.sin(phi) * Math.sin(theta),
+      word: k.word, ratio: ratio, color: k.color
+    });
+  });
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  canvas.style.cssText = 'display:block;width:100%;height:100%;';
+  container.innerHTML = '';
+  container.appendChild(canvas);
+  var W, H;
+  function resize() {
+    var rect = container.getBoundingClientRect();
+    W = canvas.width = rect.width * (window.devicePixelRatio || 1);
+    H = canvas.height = rect.height * (window.devicePixelRatio || 1);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var angleY = 0, speedY = 0.012, lastTime = performance.now(), animId;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var s = Math.min(W, H) * 0.90, cx = W / 2, cy = H / 2;
+    var cosA = Math.cos(angleY), sinA = Math.sin(angleY);
+    var cosX = Math.cos(0.17), sinX = Math.sin(0.17);
+    var projected = [];
+    points.forEach(function(p) {
+      var rx = p.x * cosA - p.z * sinA, rz = p.x * sinA + p.z * cosA, ry = p.y;
+      var ry2 = ry * cosX - rz * sinX, rz2 = ry * sinX + rz * cosX;
+      var depth = rz2 + 3.5;
+      projected.push({
+        px: cx + rx * s / depth, py: cy + ry2 * s / depth,
+        depth: depth, word: p.word, ratio: p.ratio, color: p.color
+      });
+    });
+    projected.sort(function(a, b) { return b.depth - a.depth; });
+    projected.forEach(function(p) {
+      var df = Math.max(0.3, Math.min(1, (p.depth - 1.4) / 3.2));
+      var alpha = 1, fs = Math.round((10 + p.ratio * 20) * df);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = 'bold ' + fs + 'px "Noto Serif SC","Noto Sans SC",serif';
+      ctx.fillStyle = p.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 0;
+      ctx.fillText(p.word, p.px, p.py);
+      ctx.restore();
+    });
+  }
+  function animate(now) {
+    var dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+    angleY += speedY * 60 * dt;
+    draw();
+    animId = requestAnimationFrame(animate);
+  }
+  container.addEventListener('mouseenter', function() { speedY = 0.004; });
+  container.addEventListener('mouseleave', function() { speedY = 0.012; });
+  animId = requestAnimationFrame(animate);
+  container._cleanup = function() { if (animId) cancelAnimationFrame(animId); };
+}
+
+function initWordCloudSphere(containerId, keywords, maxTags) {
+  var container = document.getElementById(containerId);
+  if (!container) return;
+  var kws = (keywords || []).slice(0, maxTags || 25);
+  if (kws.length === 0) {
+    container.innerHTML = '<span style="color:rgba(255,255,255,0.2);font-size:0.65rem;">No data</span>';
+    return;
+  }
+  if (container._cleanup) container._cleanup();
+  kws.sort(function(a, b) { return (b.weight || 0) - (a.weight || 0); });
+  var maxW = kws[0].weight || 1, total = kws.length;
+  var accentColor = '#D4A84B';
+  var points = [];
+  kws.forEach(function(k, i) {
+    var phi = Math.acos(1 - 2 * (i + 0.5) / total);
+    var theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    var ratio = Math.pow((k.weight || 0.1) / maxW, 0.4);
+    var r = 1.5 + ratio * 0.3;
+    points.push({
+      x: r * Math.sin(phi) * Math.cos(theta),
+      y: r * Math.cos(phi),
+      z: r * Math.sin(phi) * Math.sin(theta),
+      word: k.word || '', ratio: ratio
+    });
+  });
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  canvas.style.cssText = 'display:block;width:100%;height:100%;';
+  container.innerHTML = '';
+  container.appendChild(canvas);
+  var W, H;
+  function resize() {
+    var rect = container.getBoundingClientRect();
+    W = canvas.width = rect.width * (window.devicePixelRatio || 1);
+    H = canvas.height = rect.height * (window.devicePixelRatio || 1);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var angleY = 0, speedY = 0.01, lastTime = performance.now(), animId;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var s = Math.min(W, H) * 0.65, cx = W / 2, cy = H / 2;
+    var cosA = Math.cos(angleY), sinA = Math.sin(angleY);
+    var cosX = Math.cos(0.14), sinX = Math.sin(0.14);
+    var projected = [];
+    points.forEach(function(p) {
+      var rx = p.x * cosA - p.z * sinA, rz = p.x * sinA + p.z * cosA, ry = p.y;
+      var ry2 = ry * cosX - rz * sinX, rz2 = ry * sinX + rz * cosX;
+      var depth = rz2 + 3.5;
+      projected.push({
+        px: cx + rx * s / depth, py: cy + ry2 * s / depth,
+        depth: depth, word: p.word, ratio: p.ratio
+      });
+    });
+    projected.sort(function(a, b) { return b.depth - a.depth; });
+    projected.forEach(function(p) {
+      var df = Math.max(0.25, Math.min(1, (p.depth - 1.4) / 3.2));
+      var alpha = 0.3 + df * 0.7, fs = Math.round((9 + p.ratio * 16) * df);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = 'bold ' + fs + 'px "Noto Serif SC","Noto Sans SC",serif';
+      ctx.fillStyle = accentColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = 4 * df;
+      ctx.fillText(p.word, p.px, p.py);
+      ctx.restore();
+    });
+  }
+  function animate(now) {
+    var dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+    angleY += speedY * 60 * dt;
+    draw();
+    animId = requestAnimationFrame(animate);
+  }
+  container.addEventListener('mouseenter', function() { speedY = 0.003; });
+  container.addEventListener('mouseleave', function() { speedY = 0.01; });
+  animId = requestAnimationFrame(animate);
+  container._cleanup = function() { if (animId) cancelAnimationFrame(animId); };
+}
+
+function wordCloudHTML(keywords, maxTags) {
+  if (!keywords || !keywords.length) return '<span style="color:rgba(255,255,255,0.2);font-size:0.65rem;">No data</span>';
+  var maxW = keywords[0].weight || 1;
+  var html = '<div style="display:flex;flex-wrap:wrap;gap:0.2rem 0.6rem;justify-content:center;padding:0.8rem;">';
+  keywords.slice(0, maxTags || 30).forEach(function(k) {
+    var ratio = Math.pow((k.weight || 0.1) / maxW, 0.5);
+    var fs = Math.round(12 + ratio * 18);
+    var alpha = (0.5 + ratio * 0.5).toFixed(2);
+    html += '<span style="font-size:' + fs + 'px;font-weight:600;color:#D4A84B;opacity:' + alpha + ';padding:0.1rem 0.3rem;">' + (k.word || '') + '</span>';
+  });
+  return html + '</div>';
+}function topicBarHTML(topics) {
+  const labels = { '赛场竞技': '#C41E1E', '外貌人设娱乐': '#D4A84B', '饭圈情绪争议': '#8B1A1A' };
+  let html = '';
+  for (const [label, val] of Object.entries(topics)) {
+    html += `<div class="topic-item">`;
+    html += `<span class="topic-label">${label}</span>`;
+    html += `<div class="topic-track"><div class="topic-fill" style="width:${val}%;background:${labels[label]||'#D4A84B'}"></div></div>`;
+    html += `<span class="topic-val">${val}%</span>`;
+    html += `</div>`;
+  }
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════
+//  SECTION 02 — Per Athlete
+// ═══════════════════════════════════════════════════════
+(function perAthlete() {
+  const { athletes, athStats, typeKeys, kwByAthType } = DATA;
+  const borders = ['#FF6B6B', '#FFD700', '#66CCFF'];
+  const emojis = ['🏃‍♀️', '🏓', '🏓'];
+  const labels = {
+    '吴艳妮': { note: '（含素颜参赛热点文本1047条）', highlight: true },
+    '孙颖莎': { note: '全民正向口碑型', highlight: false },
+    '王楚钦': { note: '伴随赛场判罚争议与饭圈互撕', highlight: false }
+  };
+
+  athletes.forEach((athlete, ai) => {
+    const container = document.getElementById(['athleteWyn', 'athleteSys', 'athleteWcq'][ai]);
+    const stats = athStats[athlete];
+    const la = labels[athlete];
+
+    let html = `<div class="athlete-head">
+      <div class="athlete-avatar">${emojis[ai]}</div>
+      <h3>${athlete} <span class="badge${la.highlight ? ' suyan' : ''}" style="${!la.highlight ? 'background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);' : ''}">${la.note}</span></h3>
+    </div>`;
+    if (athlete === '吴艳妮') html += `<div class="insight-box" style="margin:0 auto 1.5rem;max-width:680px;"><p>以2026年6月26日全国田径冠军赛吴艳妮素颜参赛热点为观测样本，该案例是当前体育媒介叙事偏移最典型、最具代表性的缩影。本次研究从13875条全量文本中，单独提取该热点专属子集1047条分层统计，完整还原同一竞技事件下三类传播主体截然不同的话语生产逻辑。从赛事本身来看，吴艳妮在赛前热身流程残缺、赛场逆风干扰的双重不利条件下，接连拿下预赛头名与决赛冠军、刷新个人赛季最佳成绩，竞技突破本应是本次赛事传播的核心价值落点，但媒介筛选机制彻底扭转了舆论讨论重心。</p></div>`;
+
+    // Three donuts
+    html += `<div class="donut-row">`;
+    typeKeys.forEach((t, ti) => {
+      const ts = stats[t];
+      html += `<div class="donut-card" id="d-card-${ai}-${ti}">
+        <div class="donut-card-top-border" style="background:${borders[ti]}"></div>
+        <h4>${t}</h4>
+        <div class="dc-sub">${ts.count}条 · 正面率 ${ts.sentiment.positive}%</div>
+        <div class="mini-donut-wrap">
+          <svg viewBox="0 0 140 140" width="120" height="120" id="md-${ai}-${ti}"></svg>
+          <div class="donut-center" style="position:absolute;">
+            <div class="mdc-num">${ts.sentiment.positive}%</div>
+            <div class="mdc-label">正面率</div>
+          </div>
+        </div>
+        <div class="mini-legend" id="ml-${ai}-${ti}"></div>
+      </div>`;
+    });
+    html += `</div>`;
+
+    // Topic bars
+    html += `<div class="col-grid" style="margin-bottom:1.5rem;">`;
+    typeKeys.forEach((t, ti) => {
+      const ts = stats[t];
+      html += `<div class="topic-card" style="border-top:3px solid ${borders[ti]}">
+        <h4>${t} · 主题侧重</h4>
+        <div class="topic-row">${topicBarHTML(ts.topics)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+
+    // Insight P1 for 吴艳妮 — placed BEFORE the word cloud
+    const insights = {
+      '吴艳妮': '官方体育账号始终坚守竞技本位的专业叙事，78%内容围绕栏间技术、决赛成绩、长期训练付出、为国参赛等核心维度展开，仅6.9%篇幅简要提及素颜参赛的赛场花絮，相关内容仅作为竞技故事的补充点缀，完整保留体育传播的严肃性与正向价值导向，在该热点下正向情感占比稳定达到78.6%。与之形成鲜明反差的是娱乐自媒体的内容生产逻辑：此类账号仅18.2%的文本聚焦赛场竞技表现，51.8%的内容完全围绕外貌、穿搭、素颜反差等场外娱乐话题展开，外貌维度的讨论篇幅是官方体育账号的7.5倍；从文本体量来看，自媒体产出该热点相关文本182条，是官方媒体84条相关文本的2.2倍，平台流量分发机制持续放大娱乐化话题曝光，直接让一场专业田径赛事，演变为全网围绕运动员外貌、人设评判的娱乐争议话题，该类账号在热点事件中正向情感占比仅42.3%，负面情绪占比高达33.1%，刻意制造观点对立换取传播热度。',
+      '孙颖莎': '孙颖莎提供了一面镜子：当吴艳妮在三类账号中承受着"突破者"与"被审视者"的形象撕裂时，孙颖莎的官方（74.8%）、娱乐（62.4%）、粉丝（68.8%）正面率高度统一，外貌娱乐词汇近乎为零。这印证了"竞技成绩是最好的舆论保护层"——但反面也说明，一旦成绩波动或争议出现，保护层便会失效。王楚钦的案例恰好提供了这一对照。',
+      '王楚钦': '王楚钦完成了梯度拼图的最后一块：粉丝负面情绪21.4%三人最高，"判罚""饭圈矛盾"等非竞技词汇大量涌入讨论空间，正面率31.6%不足孙颖莎的一半。至此，三位运动员呈现出清晰的舆论光谱——孙颖莎（全民正向）→ 吴艳妮（话题分化）→ 王楚钦（争议显著）。但问题还没完：这三重形象差异，在同一套账号体系内部保持一致吗？横向交叉对比将给出更深刻的答案。'
+    };
+    const insightsP2 = {
+      '吴艳妮': '普通粉丝用户群体长期跟随平台热门话题导向，话语表达呈现显著撕裂特征：样本中43%的用户发言陷入\u201c公众人物是否应当被过度外貌化讨论\u201d的圈层对立，一部分用户认同\u201c素颜自信彰显运动员真实状态\u201d，另一部分用户则批判媒体刻意放大外貌、脱离赛场核心，群体内部正负情绪近乎对半分裂，难以形成统一、理性的竞技讨论氛围。同一完整赛事事件，衍生出三套完全割裂、价值取向互不兼容的叙事体系，直观暴露流量逻辑对体育公共传播的结构性侵蚀。市场化自媒体以流量收益为核心标尺，主动裁剪、过滤运动员的竞技叙事，选择性放大具备猎奇、冲突属性的私人话题；官方媒体的专业竞技叙事在体量、曝光度上被娱乐话题挤压；普通受众缺少稳定、专业的信息参照，极易陷入片面化、情绪化评判。<br/><br/>这一案例充分印证：在多元社交媒介环境下，运动员完整、立体的公众形象会被不同传播主体选择性筛选、拆解、重构甚至窄化，竞技拼搏、突破自我的核心体育价值，持续被浅层娱乐热度稀释消解，也凸显出区分不同账号主体、量化剖析话语差异的研究必要性。',
+    };
+    if (athlete === '吴艳妮') html += `<div class="insight-box"><p>${insights[athlete]}</p></div>`;
+
+    // Combined word cloud sphere (3 types merged)
+    html += `<div class="combined-cloud-wrap">
+      <div class="cloud-sphere cloud-sphere-xl" id="csphere-${ai}"></div>
+      <div class="sphere-legend">
+        <span><span class="legend-dot" style="background:#FF6B6B"></span>官方体育媒体</span>
+        <span><span class="legend-dot" style="background:#FFD700"></span>娱乐自媒体</span>
+        <span><span class="legend-dot" style="background:#66CCFF"></span>普通粉丝用户</span>
+      </div>
+    </div>`;
+
+    // Insight P2+P3 for 吴艳妮, full insight for others
+    if (athlete === '吴艳妮') {
+      html += `<div class="insight-box"><p>${insightsP2[athlete]}</p></div>`;
+    } else {
+      html += `<div class="insight-box"><p>${insights[athlete]}</p></div>`;
+    }
+
+    // Suyan spotlight — embedded after 吴艳妮 insight
+    if (athlete === '吴艳妮') {
+      html += `
+      <div class="spotlight-box" style="margin-top:2rem;">
+<h3 style="text-align:center;font-size:1.5rem;font-weight:700;margin-bottom:1rem;background:linear-gradient(135deg,#FF6B6B,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">吴艳妮素颜参赛舆论分层解析</h3>
+        <p style="color:var(--muted);max-width:800px;margin:0 auto 0.8rem;line-height:1.85;">上文依托全量样本完成吴艳妮舆论整体画像剖析，素颜参赛热点是三类账号叙事撕裂最典型的载体。下文先依托完整事件时间线，还原赛场事实与舆论发酵的完整时序脉络，再通过<span id="suyanTotalSpan">--</span>条热点专属子集量化对比不同主体的文本产出与情感倾向。</p>
+        <p style="color:var(--muted);max-width:800px;margin:0 auto 0.8rem;line-height:1.85;">横向对照能够清晰显露不同传播主体的底层叙事逻辑：官方媒体对运动员报道标准统一，是舆论场的"稳定锚"；娱乐自媒体存在选择性放大特定话题的传播倾向，是热点话题的"放大器"；粉丝群体的情绪极易极化，舆论走向往往与争议话题深度绑定。吴艳妮素颜参赛事件集中体现了三类账号的差异化生产逻辑，下文将以此热点为切口，梳理完整事件脉络，展示同一赛场事实如何衍生出完全不同的媒介叙事。</p>
+        <p style="color:var(--muted);max-width:800px;margin:0 auto 1.5rem;line-height:1.85;">本次研究单独提取吴艳妮素颜参赛相关文本子集共1047条，分层统计三类账号的叙事差异，直观证明不同传播主体在运动员形象塑造过程中的差异化话语逻辑。</p>
+        <div class="timeline-box">
+          <h4>◈ 事件时间线</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">上午</span>
+            <span class="timeline-desc">2026年6月26日：女子100米栏预赛赛前，吴艳妮因当日开赛时间较早，休息不足来不及完成化妆，素颜踏上赛道，赛前热身流程仅完成一半。</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">预赛</span>
+            <span class="timeline-desc">赛场存在1.2米/秒逆风干扰，吴艳妮跑出13秒42，锁定预赛第一名晋级决赛。</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">决赛</span>
+            <span class="timeline-desc">2026年6月27日晚间决赛：赛场逆风0.7米/秒，吴艳妮跑出12秒99刷新个人赛季最佳成绩，拿下冠军，成功获得亚运会参赛资格；决赛对手中途摔倒，吴艳妮稳住自身节奏完成逆转夺冠。赛后官方采访中，吴艳妮主动提及预赛素颜参赛的经历，该内容迅速在社交平台扩散发酵。</span>
+          </div>
+        </div>
+
+         <p style="color:var(--muted);max-width:800px;margin:1.2rem auto 0;line-height:1.85;text-align:center;">时间线完整呈现了赛事竞技事实与素颜话题的起源，但仅依靠叙事描述无法直观量化三类传播主体的话语差异。本次研究针对该热点1047条专属文本分层统计后可见，三类账号文本体量差距悬殊，娱乐自媒体相关产出总量达到官方媒体的2.2倍，各类主体的情感倾向、叙事重心存在明显分化，依托1047条素颜热点专属文本分层统计可见，三类账号文本体量差距悬殊——官方媒体文本84条、娱乐自媒体182条、普通粉丝用户83条，自媒体相关产出量是官方媒体的2.2倍，依托平台流量机制刻意放大外貌类场外话题。下文图表将从文本数量、情感占比两个维度具象呈现量化特征。</p>
+
+        <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-top:1.5rem;">
+          <div class="chart-card reveal reveal-delay-1">
+            <div class="chart-title">三类账号“素颜”相关文本数量</div>
+            <div class="chart-sub">各主体提及素颜话题的文本条数</div>
+            <svg viewBox="0 0 400 250" id="suyanBarSvg"></svg>
+          </div>
+
+
+          <div class="chart-card reveal reveal-delay-2" style="display:flex;flex-direction:column;">
+            <div class="chart-title">素颜话题下三类账号情感占比</div>
+            <div class="chart-sub">直观证明自媒体放大外貌话题、粉丝激烈争议</div>
+            <div class="donut-row" style="grid-template-columns: repeat(3, 1fr);" id="suyanDonutRow"></div>
+          </div>
+        </div>
+        <div class="insight-box" style="margin-top:1.5rem;">
+          <p>三类账号情感倾向差异鲜明：官方媒体正面情感78.6%、中性16.2%、负面仅5.2%，叙事紧扣赛场成绩与拼搏精神，导向稳定正向；娱乐自媒体正面情感仅42.3%，负面情绪高达33.1%，刻意制造外貌争议博取流量，负面占比为三类主体最高；普通粉丝正面48.5%、负面28.6%，正负情绪近乎持平，围绕运动员外貌讨论边界形成观点对立。结合图表信息可见，该事件极致凸显三类账号叙事分歧：官方媒体76%内容聚焦13秒42、12秒99的竞技成绩；自媒体62%内容围绕素颜外貌做流量包装，弱化赛场核心；粉丝群体观点拉扯，加剧全网舆论矛盾。上述数据证实，流量逻辑驱使自媒体过度放大非竞技话题，挤压专业赛事叙事的传播空间，致使运动员竞技价值被娱乐化外貌热点稀释。</p>
+        </div>
+      </div>`;
+    }
+
+    container.innerHTML = html;
+
+    // Re-observe reveal elements for dynamically injected suyan spotlight
+    setTimeout(() => {
+      container.querySelectorAll('.reveal').forEach(el => {
+        const obs = new IntersectionObserver(e => {
+          if (e[0].isIntersecting) e[0].target.classList.add('visible');
+        }, { threshold: 0.06 });
+        obs.observe(el);
+      });
+    }, 50);
+
+    // Init combined word cloud sphere
+    setTimeout(function() {
+      var typeSets = typeKeys.map(function(t, ti) {
+        return {
+          keywords: (kwByAthType[athlete] && kwByAthType[athlete][t]) || [],
+          color: borders[ti],
+          label: t
+        };
+      });
+      initCombinedWordCloudSphere('csphere-' + ai, typeSets, 30);
+    }, 100);
+
+    // Draw donuts
+    setTimeout(() => {
+      typeKeys.forEach((t, ti) => {
+        drawMiniDonut(`md-${ai}-${ti}`, `ml-${ai}-${ti}`, stats[t].sentiment);
+      });
+    }, 50);
+
+    // Init suyan spotlight for 吴艳妮
+    if (athlete === '吴艳妮') {
+      setTimeout(initSuyanSpotlight, 200);
+    }
+  });
+})();
+
+// ═══════════════════════════════════════════════════════
+//  SECTION 03 — Cross Athlete
+// ═══════════════════════════════════════════════════════
+(function crossAthlete() {
+  const { athletes, athStats, kwCross, crossData, fanNeg, typeKeys } = DATA;
+
+  // Official
+
+  function kwBarHTML(keywords, maxN) {
+    if (!keywords || !keywords.length) return '<div style="color:rgba(255,255,255,0.2);font-size:0.65rem;text-align:center;padding:1rem;">数据不足</div>';
+    var slice = keywords.slice(0, maxN || 10);
+    var maxW = slice[0].weight || 1;
+    var html = '<div class="kw-bar-list">';
+    slice.forEach(function(k) {
+      var pct = ((k.weight || 0) / maxW * 100).toFixed(0);
+      html += '<div class="kw-bar-item">';
+      html += '<span class="kw-bar-word">' + (k.word || '') + '</span>';
+      html += '<div class="kw-bar-track"><div class="kw-bar-fill" style="width:' + pct + '%"></div></div>';
+      html += '<span class="kw-bar-val">' + (k.weight || 0).toFixed(2) + '</span>';
+      html += '</div>';
+    });
+    return html + '</div>';
+  }
+
+  (function() {
+
+    let html = `<div class="athlete-head">
+
+      <div class="athlete-avatar">🏛️</div>
+
+      <h3>📋 官方体育媒体/协会：三人宣传重心对比</h3>
+
+    </div><div class="cloud-row">`;
+
+    athletes.forEach((a, ai) => {
+
+      const kws = (kwCross['官方体育媒体/协会'] && kwCross['官方体育媒体/协会'][a]) || [];
+
+      html += `<div class="cloud-card" style="border-top:2px solid #C41E1E">
+
+        <h5>${a} · 高频关键词</h5>
+
+        ${kwBarHTML(kws, 10)}
+
+      </div>`;
+
+    });
+
+    html += `</div>`;
+
+    document.getElementById('crossOfficial').innerHTML = html;
+
+  })();
+
+  // Entertainment
+  (function() {
+    let html = `<div class="athlete-head">
+      <div class="athlete-avatar">🎬</div>
+      <h3>📊 娱乐自媒体：话题占比对比</h3>
+    </div><div class="col-grid">`;
+    athletes.forEach((a, ai) => {
+      const stats = crossData['娱乐自媒体'] && crossData['娱乐自媒体'][a];
+      const ts = athStats[a] && athStats[a]['娱乐自媒体'] ? athStats[a]['娱乐自媒体'].topics : null;
+      html += `<div class="topic-card" style="border-top:3px solid #D4A84B">
+        <h4>${a} · 娱乐自媒体</h4>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);margin-bottom:0.8rem;">${stats ? stats.count : 0}条</div>
+        ${ts ? '<div class="topic-row">' + topicBarHTML(ts) + '</div>' : '<div style="color:rgba(255,255,255,0.2);">数据不足</div>'}
+      </div>`;
+    });
+    html += `</div>`;
+    document.getElementById('crossEntertainment').innerHTML = html;
+  })();
+
+  // Fan negativity
+  (function() {
+    let html = `<div class="athlete-head">
+      <div class="athlete-avatar">💢</div>
+      <h3>📉 粉丝群体：极端负面情绪对比</h3>
+    </div>
+    <div class="charts-grid" style="grid-template-columns:1fr;">
+      <div class="chart-card">
+        <div class="chart-title">三位运动员粉丝群体负面情绪占比</div>
+        <div class="chart-sub">普通粉丝用户内部，各运动员负面文本比例</div>
+        <svg viewBox="0 0 400 240" id="fanNegSvg"></svg>
+        <div class="bar-legend" id="fanNegLegend"></div>
+      </div>
+    </div>`;
+    document.getElementById('crossFanNeg').innerHTML = html;
+
+    setTimeout(() => {
+      const svg = document.getElementById('fanNegSvg');
+      if (!svg) return;
+      const data = athletes.map(a => ({ name: a, ...fanNeg[a] }));
+      const maxNeg = Math.max(...data.map(d => d.negativePct), 1);
+      const barW = 90, gap = 30, startX = 70, baseY = 200, maxH = 160;
+      const colors = ['#C41E1E', '#D4A84B', '#8B1A1A'];
+      let html = `<line x1="55" y1="${baseY}" x2="390" y2="${baseY}" stroke="rgba(212,168,75,0.08)" stroke-width="1"/>`;
+      data.forEach((d, i) => {
+        const h = (d.negativePct / maxNeg) * maxH;
+        const x = startX + i * (barW + gap);
+        const y = baseY - h;
+        const gradId = `fn-grad-${i}`;
+        html += `<defs><linearGradient id="${gradId}" x1="0" y1="1" x2="0" y2="0">`;
+        html += `<stop offset="0%" stop-color="${colors[i]}" stop-opacity="0.3"/>`;
+        html += `<stop offset="100%" stop-color="${colors[i]}" stop-opacity="0.9"/>`;
+        html += `</linearGradient></defs>`;
+        html += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="url(#${gradId})" opacity="0.9"/>`;
+        html += `<text x="${x + barW/2}" y="${y - 8}" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${d.negativePct}%</text>`;
+        html += `<text x="${x + barW/2}" y="${baseY + 16}" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="9">${d.name}（${d.count}条）</text>`;
+      });
+      svg.innerHTML = html;
+
+      const legend = document.getElementById('fanNegLegend');
+      if (legend) {
+        let lh = '';
+        data.forEach((d, i) => {
+          lh += `<div class="bar-legend-item"><div class="bar-legend-swatch" style="background:${colors[i]}"></div>${d.name} 粉丝<strong>负面 ${d.negativePct}% | 正面 ${d.positivePct}% | 中性 ${d.neutralPct}%</strong></div>`;
+        });
+        legend.innerHTML = lh;
+      }
+    }, 50);
+  })();
+})();
+
+// ═══════════════════════════════════════════════════════
+//  SECTION 04 — Suyan Spotlight
+// ═══════════════════════════════════════════════════════
+function initSuyanSpotlight() {
+  const { suyanTotal, suyanData, typeKeys } = DATA;
+  const borders = ['#FF6B6B', '#FFD700', '#66CCFF'];
+
+  document.getElementById('suyanTotalSpan').textContent = suyanTotal;
+
+  // Bar chart
+  (function() {
+    const svg = document.getElementById('suyanBarSvg');
+    const data = typeKeys.map((t, i) => ({ name: t, count: suyanData[t].count, color: borders[i] }));
+    const maxCount = Math.max(...data.map(d => d.count), 1);
+    const barW = 90, gap = 30, startX = 70, baseY = 210, maxH = 170;
+    let html = `<line x1="55" y1="${baseY}" x2="390" y2="${baseY}" stroke="rgba(212,168,75,0.08)" stroke-width="1"/>`;
+    data.forEach((d, i) => {
+      const h = (d.count / maxCount) * maxH;
+      const x = startX + i * (barW + gap);
+      const y = baseY - h;
+      const gradId = `syg-${i}`;
+      html += `<defs><linearGradient id="${gradId}" x1="0" y1="1" x2="0" y2="0">`;
+      html += `<stop offset="0%" stop-color="${d.color}" stop-opacity="0.3"/>`;
+      html += `<stop offset="100%" stop-color="${d.color}" stop-opacity="0.9"/>`;
+      html += `</linearGradient></defs>`;
+      html += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="url(#${gradId})" opacity="0.9"/>`;
+      html += `<text x="${x + barW/2}" y="${y - 8}" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${d.count}条</text>`;
+      html += `<text x="${x + barW/2}" y="${baseY + 16}" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">${d.name.replace('官方体育媒体/协会','官方媒体')}</text>`;
+    });
+    svg.innerHTML = html;
+  })();
+
+  // Suyan donut row
+  (function() {
+    const row = document.getElementById('suyanDonutRow');
+    let dh = '';
+    typeKeys.forEach((t, ti) => {
+      const ts = suyanData[t];
+      const shortName = t.replace('官方体育媒体/协会','官方媒体');
+      dh += `<div class="donut-card" style="border-top:3px solid ${borders[ti]}">
+        <h4 style="font-size:0.68rem;">${shortName}</h4>
+        <div class="dc-sub">${ts.count}条</div>
+        <div class="mini-donut-wrap">
+          <svg viewBox="0 0 140 140" width="100" height="100" id="suyanMd${ti}"></svg>
+          <div class="donut-center" style="position:absolute;">
+            <div class="mdc-num">${ts.sentiment.positive}%</div>
+            <div class="mdc-label">正面率</div>
+          </div>
+        </div>
+        <div class="mini-legend" id="suyanMl${ti}"></div>
+      </div>`;
+    });
+    row.innerHTML = dh;
+
+    setTimeout(() => {
+      typeKeys.forEach((t, ti) => {
+        drawMiniDonut(`suyanMd${ti}`, `suyanMl${ti}`, suyanData[t].sentiment);
+      });
+    }, 50);
+  })();
+}
+
+// ═══════════════════════════════════════════════════════
+//  GALLERY — Hover expand
+// ═══════════════════════════════════════════════════════
+(function gallery() {
+  const items = [
+    { icon: '📊', title: '样本总量', desc: '三大平台共采集有效运动员相关文本 4,625 条，涵盖微博、小红书、抖音。', stats: { num: '4,625+', label: '文本' } },
+    { icon: '📈', title: '情感分化', desc: '正面情感 56.3% 覆盖整体，但三类账号内部正面率从 74.6% 到 20.2% 剧烈波动。', stats: { num: '54.4pt', label: '最大落差' } },
+    { icon: '🔍', title: '叙事割裂', desc: '吴艳妮在官方媒体中外貌维度仅 6.9%，在自媒体中飙升至 51.8%，相差 7.5 倍。', stats: { num: '7.5×', label: '分化倍数' } },
+    { icon: '💬', title: '粉丝情绪', desc: '王楚钦粉丝负面情绪 21.4%，是吴艳妮粉丝（4.2%）的 5 倍，饭圈争议显著。', stats: { num: '5×', label: '情绪差异' } },
+    { icon: '🔥', title: '素颜事件', desc: '素颜话题自媒体文本量是官方的 3.2 倍，外貌相关关键词占 62%。', stats: { num: '3.2×', label: '话题放大' } }
+  ];
+
+  const row = document.getElementById('expandRow');
+  row.innerHTML = items.map((item, i) => `
+    <div class="expand-item" style="transition-delay:${i * 0.05}s">
+      <div class="expand-item-inner">
+        <div class="expand-item-icon">${item.icon}</div>
+        <div class="expand-item-title">${item.title}</div>
+        <div class="expand-item-desc">${item.desc}</div>
+        <div class="expand-item-stats">
+          <div>
+            <div class="expand-stat-num">${item.stats.num}</div>
+            <div class="expand-stat-label">${item.stats.label}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+})();
+
+// ═══════════════════════════════════════════════════════
+//  BACKGROUND ORNAMENT
+// ═══════════════════════════════════════════════════════
+(function bgOrnament() {
+  const el = document.getElementById('bgOrnament');
+  for (let i = 0; i < 12; i++) {
+    const line = document.createElement('div');
+    line.className = 'bg-ornament-line';
+    line.style.left = (5 + i * 8) + '%';
+    line.style.top = '0';
+    line.style.bottom = '0';
+    el.appendChild(line);
+  }
+  for (let i = 0; i < 30; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'bg-ornament-dot';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.width = (2 + Math.random() * 4) + 'px';
+    dot.style.height = dot.style.width;
+    el.appendChild(dot);
+  }
+})();
+</script>
+
+<script>
+// ═══════════════════════════════════════════
+// 新增：滚动揭示动画 + 数字计数动画
+// 不影响原有逻辑，纯增强交互
+// ═══════════════════════════════════════════
+
+(function() {
+  // 给主要内容元素添加揭示动画类
+  function initRevealElements() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+      // 标题
+      const titles = section.querySelectorAll('h2, h3, .section-title, .section-sub');
+      titles.forEach((el, i) => {
+        el.classList.add('reveal-up');
+        el.style.transitionDelay = (i * 0.1) + 's';
+      });
+      // 卡片
+      const cards = section.querySelectorAll('.profile-card, .donut-card, .insight-card, .athlete-card');
+      cards.forEach((el, i) => {
+        el.classList.add('reveal-up');
+        el.style.transitionDelay = (i * 0.12) + 's';
+      });
+      // 段落
+      const paragraphs = section.querySelectorAll('p:not(.hero-dek):not(.hero-subtitle)');
+      paragraphs.forEach((el, i) => {
+        el.classList.add('reveal-up');
+        el.style.transitionDelay = (i * 0.05) + 's';
+      });
+      // 图表容器
+      const charts = section.querySelectorAll('.bar-chart-wrap, .donut-wrap, .cloud-sphere, svg');
+      charts.forEach((el, i) => {
+        el.classList.add('reveal-up');
+        el.style.transitionDelay = (i * 0.15) + 's';
+      });
+    });
+  }
+
+  // 滚动检测
+  function checkReveal() {
+    const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+    const windowHeight = window.innerHeight;
+    
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < windowHeight - 100) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // 数字计数动画
+  function animateCounters() {
+    const nums = document.querySelectorAll('.total-num, .big-num, .stat-number, [class*="num"]');
+    const windowHeight = window.innerHeight;
+    
+    nums.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < windowHeight - 50 && !el.dataset.animated) {
+        el.dataset.animated = 'true';
+        const text = el.textContent;
+        const numMatch = text.match(/[\d,]+/);
+        if (numMatch) {
+          const target = parseInt(numMatch[0].replace(/,/g, ''));
+          if (!isNaN(target) && target > 10) {
+            const prefix = text.substring(0, numMatch.index);
+            const suffix = text.substring(numMatch.index + numMatch[0].length);
+            let current = 0;
+            const steps = 40;
+            const increment = target / steps;
+            let step = 0;
+            
+            const timer = setInterval(() => {
+              step++;
+              current = Math.floor(increment * step);
+              if (step >= steps) {
+                current = target;
+                clearInterval(timer);
+              }
+              el.textContent = prefix + current.toLocaleString() + suffix;
+            }, 30);
+          }
+        }
+      }
+    });
+  }
+
+  // 初始化
+  window.addEventListener('load', function() {
+    setTimeout(() => {
+      initRevealElements();
+      checkReveal();
+      animateCounters();
+    }, 500);
+  });
+
+  window.addEventListener('scroll', function() {
+    checkReveal();
+    animateCounters();
+  });
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
